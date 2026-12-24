@@ -87,3 +87,17 @@ html[data-theme=dark] .story,html[data-theme=dark] .verify,html[data-theme=dark]
 html[data-theme=dark] .def,html[data-theme=dark] .sol{background:#1c2430!important;border-color:var(--line)!important}
 html[data-theme=dark] .blab,html[data-theme=dark] .sub,html[data-theme=dark] .note,
 html[data-theme=dark] .caption{color:var(--sub)!important}
+
+/* 历史练习册页深色覆盖（内部硬编码浅色） */
+html[data-theme=dark] .sidebar{background:var(--card)!important;border-color:var(--line)!important}
+html[data-theme=dark] .sidebar a{color:var(--ink)!important;border-color:var(--line)!important}
+html[data-theme=dark] .sidebar a:hover{background:#1e2833!important}
+html[data-theme=dark] .sidebar a.cur{background:var(--accent)!important;color:#fff!important}
+html[data-theme=dark] .sidebar .toc-title{color:var(--accent)!important}
+html[data-theme=dark] section.page{background:var(--card)!important;border-color:var(--line)!important}
+html[data-theme=dark] section.page > h2{color:var(--accent)!important}
+html[data-theme=dark] section.page > .sub{color:var(--sub)!important}
+html[data-theme=dark] details.ans{background:#1c2430!important;border-color:#6b5a14!important}
+html[data-theme=dark] details.ans > summary{color:#ffd43b!important}
+html[data-theme=dark] .imgs img{border-color:var(--line)!important}
+html[data-theme=dark] .imgs figcaption{color:var(--sub)!important}
