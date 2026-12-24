@@ -58,3 +58,32 @@ html[data-theme=dark] .jml-theme{background:rgba(22,29,38,.9);color:#e9eef5;bord
 }
 @media print{.jml-topbar,.jml-sidebar,.jml-top{display:none!important}.jml-content{padding:0}}
 .jml-toc-title{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:1px;margin:0 0 8px;padding:0 12px}
+
+/* 面包屑（静态页） */
+.jml-crumb{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);white-space:nowrap}
+.jml-crumb a{color:var(--blue);text-decoration:none}
+.jml-crumb a:hover{text-decoration:underline}
+.jml-crumb-sep{color:#adb5bd}
+
+/* 深色模式：覆盖专题页内部硬编码的浅色（表格/卡片/提示块等） */
+html[data-theme=dark] body{background:var(--bg)!important;color:var(--ink)!important}
+html[data-theme=dark] .card,html[data-theme=dark] .blk,html[data-theme=dark] .sec,
+html[data-theme=dark] .sechead,html[data-theme=dark] .part,html[data-theme=dark] .page,
+html[data-theme=dark] .anspg,html[data-theme=dark] .qbox,html[data-theme=dark] .panel{
+  background:var(--card)!important;border-color:var(--line)!important;color:var(--ink)!important}
+html[data-theme=dark] table{background:var(--card)!important;color:var(--ink)!important}
+html[data-theme=dark] th{background:#1e2833!important;color:var(--ink)!important}
+html[data-theme=dark] td{border-color:#333e4c!important}
+html[data-theme=dark] svg{background:#1a212b!important}
+html[data-theme=dark] .warn{background:#331d1d!important;border-color:#6e2a2a!important}
+html[data-theme=dark] .warn b{color:#ff8787!important}
+html[data-theme=dark] .tip,html[data-theme=dark] .tip b{background:#2d2813!important;border-color:#6b5a14!important}
+html[data-theme=dark] .tip b{color:#ffd43b!important}
+html[data-theme=dark] b.hl{background:#4a3d0e!important;color:#ffe066!important}
+html[data-theme=dark] .formula,html[data-theme=dark] .qa .q,html[data-theme=dark] .ro{
+  background:var(--soft)!important;border-color:var(--line)!important;color:var(--ink)!important}
+html[data-theme=dark] .qa .q{background:#1c2430!important}
+html[data-theme=dark] .story,html[data-theme=dark] .verify,html[data-theme=dark] .keys,
+html[data-theme=dark] .def,html[data-theme=dark] .sol{background:#1c2430!important;border-color:var(--line)!important}
+html[data-theme=dark] .blab,html[data-theme=dark] .sub,html[data-theme=dark] .note,
+html[data-theme=dark] .caption{color:var(--sub)!important}

@@ -1,17 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 const footer = '初中数学演示实验室 · 面向七年级 · 纯原生 HTML/CSS/JS · 零外部依赖 · 离线可用 · 返回站点首页';
-const sidebarLinks = [
-  { label: '抛物线平移演示器', href: '/math/parabola-translation.html', current: true },
-  { label: '反比例函数与图像', href: '/math/inverse-function.html', current: false },
-  { label: '二次函数压轴题 26(3)', href: '/math/problem-26-3.html', current: false },
-  { label: '绝对值练习 A4', href: '/math/absolute-value-a4.html', current: false },
-  { label: '期中期末卷 2025 杨浦', href: '/math/midterm-yangpu-2025.html', current: false },
-  { label: '期中期末卷 2026 调研', href: '/math/midterm-2026.html', current: false },
-  { label: '期中期末卷 2024 杨浦', href: '/math/midterm-yangpu-2024.html', current: false },
-  { label: '正十二面体与欧拉公式', href: '/math/dodecahedron.html', current: false },
-  { label: '斜十字架与手拉手', href: '/math/equilateral-cross-hand.html', current: false },
-];
+const crumb = { label: '数学实验室', href: '/math/' };
 ---
 
 <BaseLayout
@@ -21,7 +11,8 @@ const sidebarLinks = [
   heroTitle="初中数学演示实验室"
   heroText="把课本里『看不见、动不起来』的数学，变成能拖、能玩、能打印的网页。每个页面零依赖，双击即用。"
   footer={footer}
-  sidebarLinks={sidebarLinks}
+  crumb={crumb}
+  crumbSep={true}
 >
   <section>
     <div class="sec-h"><span class="no">01</span><h2>函数图像实验室</h2><div class="line"></div></div>
@@ -117,3 +108,4 @@ const sidebarLinks = [
     </div>
   </section>
 </BaseLayout>
+

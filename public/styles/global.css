@@ -75,3 +75,9 @@ footer .sep{margin:0 8px}
   .content{padding:18px 16px 60px}
 }
 @media print{.topbar,.sidebar,.back-to-top{display:none!important}.content{padding:0}}
+
+/* 面包屑 */
+.crumb{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);white-space:nowrap}
+.crumb a{color:var(--blue);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.crumb-sep{color:#adb5bd}

@@ -1,5 +1,5 @@
 ---
-const { title, description, badge, heroTitle, heroText, children, footer, sidebarLinks, siteName } = Astro.props;
+const { title, description, badge, heroTitle, heroText, children, footer, sidebarLinks, crumb, crumbSep } = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="zh-CN">
@@ -23,22 +23,21 @@ const { title, description, badge, heroTitle, heroText, children, footer, sideba
 <body>
 <div class="topbar">
   <div class="topbar-left">
-    <button class="sidebar-toggle" id="sidebarToggle" aria-label="折叠/展开导航栏">☰</button>
-    <span class="site-name">{siteName || '初中各科学习实验室'}</span>
+    <span class="crumb"><a href="/">首页</a>{crumbSep && <span class="crumb-sep">›</span>}{crumb && <a href={crumb.href}>{crumb.label}</a>}</span>
     <span class="page-title">{title}</span>
   </div>
   <button class="theme-toggle" id="themeToggle" aria-label="切换亮色/暗色主题">☾</button>
 </div>
 <div class="page-shell">
-  <aside class="sidebar" id="sidebar">
-    <nav class="side-nav">
-      {sidebarLinks && sidebarLinks.length > 0 && (
+  {sidebarLinks && sidebarLinks.length > 0 && (
+    <aside class="sidebar" id="sidebar">
+      <nav class="side-nav">
         <ul class="side-list">
           {sidebarLinks.map((l) => <li><a href={l.href}class={l.current ? 'current' : ''}>{l.label}</a></li>)}
         </ul>
-      )}
-    </nav>
-  </aside>
+      </nav>
+    </aside>
+  )}
   <main class="content">
     <div class="hero">
       {badge && <span class="badge">{badge}</span>}
@@ -106,14 +105,6 @@ function retint(){
 }
 if(!html.getAttribute('data-page')&&html.dataset.theme==='dark')retint();
 
-/* 侧栏折叠 */
-var toggle=document.getElementById('sidebarToggle');
-var sidebar=document.getElementById('sidebar');
-toggle.addEventListener('click',function(){
-  sidebar.classList.toggle('collapsed');
-  try{localStorage.setItem('jml-sidebar',sidebar.classList.contains('collapsed')?'1':'0');}catch(e){}
-});
-try{if(localStorage.getItem('jml-sidebar')==='1')sidebar.classList.add('collapsed');}catch(e){}
 
 /* 回到顶部 */
 var btt=document.getElementById('backToTop');
