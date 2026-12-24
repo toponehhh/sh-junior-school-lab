@@ -16,7 +16,7 @@
 │   └── …                 9 个专题页
 └── history/              历史科
     ├── index.html        历史科首页
-    ├── 中国历史第一册_五四学制_配套练习册_2026.html
+    ├── chinese-history-book1-practice-2026.html
     └── 练习册图片/        149 张题目图
 ```
 
