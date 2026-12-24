@@ -1,0 +1,11 @@
+# Cloudflare Pages 干净 URL 路由：/xxx → /xxx.html（200 rewrite，不暴露 .html）
+/math/parabola-translation	/math/parabola-translation.html	200
+/math/inverse-function	/math/inverse-function.html	200
+/math/problem-26-3	/math/problem-26-3.html	200
+/math/absolute-value-a4	/math/absolute-value-a4.html	200
+/math/midterm-yangpu-2025	/math/midterm-yangpu-2025.html	200
+/math/midterm-2026	/math/midterm-2026.html	200
+/math/midterm-yangpu-2024	/math/midterm-yangpu-2024.html	200
+/math/dodecahedron	/math/dodecahedron.html	200
+/math/equilateral-cross-hand	/math/equilateral-cross-hand.html	200
+/history/chinese-history-book1-practice-2026	/history/chinese-history-book1-practice-2026.html	200
