@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const footer = `上海初中各科学习实验室 · 门户 · 纯原生 HTML/CSS/JS · 零外部依赖 · 离线可用`;
+---
+
+<BaseLayout
+  title="初中各科学习实验室 · 门户"
+  description="上海初中各科目学习页面集合：数学可视化实验室、历史配套练习册等。纯原生 HTML/CSS/JS，零外部依赖。"
+  badge="初 中 · 各 科 学 习"
+  heroTitle="初中各科学习实验室"
+  heroText="把课本里『看不见、动不起来』的内容，变成能拖、能玩、能打印的网页。每个页面零依赖，双击即用。"
+  footer={footer}
+>
+  <section>
+    <div class="sec-h"><span class="no">01</span><h2>科目</h2><div class="line"></div></div>
+    <div class="grid">
+      <a class="tile" href="/math/">
+        <div class="icon">📐</div>
+        <h3>数学实验室</h3>
+        <p>函数图像演示、压轴题图解、期中真题详解、立体几何与平面几何专题——9 个可拖拽、可打印的页面。</p>
+        <div class="tags"><span class="tag hot">9 个专题页</span><span class="tag">可拖拽实验</span><span class="tag print">Ctrl+P 打印</span></div>
+        <div class="arrow">进入数学科 →</div>
+      </a>
+      <a class="tile" href="/history/">
+        <div class="icon">📜</div>
+        <h3>历史练习册</h3>
+        <p>《中国历史第一册（五四学制·人教版）》2026 年配套《练习部分》全 59 页：题目图片 + 折叠答案，目录导航、打印白底。</p>
+        <div class="tags"><span class="tag new">2026 新版</span><span class="tag">59 页全册</span><span class="tag">五四学制</span><span class="tag print">Ctrl+P 打印</span></div>
+        <div class="arrow">进入历史科 →</div>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

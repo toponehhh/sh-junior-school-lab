@@ -1,0 +1,186 @@
+---
+const { title, description, badge, heroTitle, heroText, children, footer } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content={description} />
+  <title>{title}</title>
+  <link rel="stylesheet" href="/styles/global.css" />
+  <script is:inline>
+    (function(){
+      try{
+        var q=(location.search||'').match(/[?&]theme=(dark|light)/);
+        var t=q?q[1]:(localStorage.getItem('jml-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+        document.documentElement.dataset.theme=t;
+      }catch(e){document.documentElement.dataset.theme='light';}
+    })();
+  </script>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    {badge && <span class="badge">{badge}</span>}
+    {heroTitle && <h1>{heroTitle}</h1>}
+    {heroText && <p>{heroText}</p>}
+  </div>
+  <slot />
+  <footer>{footer}</footer>
+</div>
+<script is:inline>
+/* 全站共享主题脚本：亮/暗切换 + 返回主页按钮（与旧 theme.js 行为一致） */
+(function(){
+'use strict';
+var KEY='jml-theme';
+var html=document.documentElement;
+var isA4=html.getAttribute('data-page')==='a4';
+if(!isA4){
+  var st=document.createElement('style');
+  st.textContent=
+  'html[data-theme=dark]{color-scheme:dark;'+
+  '--ink:#e9eef5;--bg:#10151c;--card:#161d26;--line:#2a3441;--muted:#8f99a8;'+
+  '--blue:#5c9ded;--red:#ff922b;--green:#38d9a9;--purple:#b197fc;--teal:#2ee6c8;--accent:#7cb0e8;'+
+  '--sub:#b6c0cc;--soft:#1c2430}\n'+
+  'html[data-theme=dark] body{background:var(--bg);color:var(--ink)}\n'+
+  'html[data-theme=dark] .sub,html[data-theme=dark] .note,html[data-theme=dark] .caption,'+
+  'html[data-theme=dark] .chk,html[data-theme=dark] .foot{color:var(--sub)}\n'+
+  'html[data-theme=dark] .formula,html[data-theme=dark] .ro,html[data-theme=dark] .qa .q'+
+  '{background:var(--soft);border-color:var(--line)}\n'+
+  'html[data-theme=dark] #svg,html[data-theme=dark] .card svg{background:#1a212b}\n'+
+  'html[data-theme=dark] .grid line{stroke:#242e3a}\n'+
+  'html[data-theme=dark] .axis{stroke:#b6c0cc}\n'+
+  'html[data-theme=dark] input[type=range]{accent-color:#8f99a8}\n'+
+  'html[data-theme=dark] table,html[data-theme=dark] th,html[data-theme=dark] td'+
+  '{background:#161d26;border-color:#333e4c}\n'+
+  'html[data-theme=dark] th{background:#1e2833}\n'+
+  'html[data-theme=dark] tbody tr:hover{background:#1e2833}\n'+
+  'html[data-theme=dark] tbody tr.sel{background:#243040}\n'+
+  'html[data-theme=dark] .btn{--c:#aeb9c6;border-color:#8f99a8;color:#cfd8e3;background:#161d26}\n'+
+  'html[data-theme=dark] .btn:hover{background:#1e2833}\n'+
+  'html[data-theme=dark] .anim{background:#161d26}\n'+
+  'html[data-theme=dark] .anim:hover{background:#14301f}\n'+
+  'html[data-theme=dark] .tip{background:#2d2813;border-color:#6b5a14}\n'+
+  'html[data-theme=dark] .tip b{color:#ffd43b}\n'+
+  'html[data-theme=dark] .warn{background:#331d1d;border-color:#6e2a2a}\n'+
+  'html[data-theme=dark] .warn b{color:#ff8787}\n'+
+  'html[data-theme=dark] b.hl{background:#4a3d0e;color:#ffe066}\n'+
+  'html[data-theme=dark] .badge{background:#12352c;color:#38d9a9}\n'+
+  'html[data-theme=dark] .hero .badge{background:#15273d;color:#5c9ded}\n'+
+  'html[data-theme=dark] .hero p,html[data-theme=dark] .tile p{color:#aeb9c6}\n'+
+  'html[data-theme=dark] .tile .tag{background:#1e2833;color:#aeb9c6}\n'+
+  'html[data-theme=dark] .tile .tag.new{background:#12352c;color:#38d9a9}\n'+
+  'html[data-theme=dark] .tile .tag.print{background:#3a2a14;color:#ffa94d}\n'+
+  'html[data-theme=dark] .tile .tag.hot{background:#3d1c28;color:#f783ac}\n'+
+  'html[data-theme=dark] a.tile:hover{border-color:#3a4959;box-shadow:0 8px 22px rgba(0,0,0,.5)}\n'+
+  'html[data-theme=dark] .sep{background:#333e4c}\n'+
+  'html[data-theme=dark] footer{color:#7f8a97}';
+  document.head.appendChild(st);
+}
+var bst=document.createElement('style');
+bst.textContent=
+'#themeToggle{position:fixed;top:14px;right:14px;z-index:9999;width:40px;height:40px;'+
+'border-radius:50%;border:1px solid rgba(128,140,155,.5);background:rgba(255,255,255,.9);'+
+'color:#33404e;cursor:pointer;font-size:19px;line-height:1;display:flex;align-items:center;'+
+'justify-content:center;padding:0;box-shadow:0 2px 8px rgba(16,24,40,.18);font-family:inherit;'+
+'transition:transform .12s}\n'+
+'#themeToggle:hover{transform:scale(1.08)}\n'+
+'html[data-theme=dark] #themeToggle{background:rgba(22,29,38,.9);color:#e9eef5;'+
+'border-color:rgba(143,153,168,.45)}\n'+
+'#homeLink{position:fixed;top:17px;right:64px;z-index:9999;display:inline-flex;align-items:center;'+
+'gap:5px;border-radius:999px;border:1px solid rgba(128,140,155,.5);'+
+'background:rgba(255,255,255,.9);color:#33404e;text-decoration:none;font-size:13px;'+
+'line-height:1;padding:7px 14px;box-shadow:0 2px 8px rgba(16,24,40,.18);font-family:inherit;'+
+'transition:transform .12s}\n'+
+'#homeLink:hover{transform:scale(1.04)}\n'+
+'html[data-theme=dark] #homeLink{background:rgba(22,29,38,.9);color:#e9eef5;'+
+'border-color:rgba(143,153,168,.45)}\n'+
+'@media (max-width:560px){#homeLink{top:63px;right:14px}}\n'+
+'@media print{#themeToggle,#homeLink{display:none!important}}';
+document.head.appendChild(bst);
+
+if(!/(index\.html)?(\?.*)?(#.*)?$/.test(location.pathname+location.search)){
+  var root=location.pathname.split('/').filter(Boolean).length>1?'../':'';
+  var hl=document.createElement('a');
+  hl.id='homeLink';hl.href=root+'index.html';
+  hl.setAttribute('aria-label','返回主页');
+  hl.innerHTML='&#8592; 返回主页';
+  document.body.appendChild(hl);
+  var pad=document.createElement('style');
+  pad.textContent='@media (max-width:560px){body{padding-top:100px}}'+
+    '@media print{body{padding-top:0!important}}';
+  document.head.appendChild(pad);
+}
+
+var btn=document.createElement('button');
+btn.id='themeToggle';btn.type='button';
+btn.setAttribute('aria-label','切换亮色/暗色主题');
+document.body.appendChild(btn);
+
+function icon(){
+  var dark=html.dataset.theme==='dark';
+  btn.textContent=dark?'☀':'☾';
+  btn.title=dark?'切换到亮色主题':'切换到暗色主题';
+}
+btn.addEventListener('click',function(){
+  var next=html.dataset.theme==='dark'?'light':'dark';
+  html.dataset.theme=next;
+  try{localStorage.setItem(KEY,next);}catch(e){}
+  icon();
+  if(!isA4)retint();
+});
+
+var MAP={
+  '#212529':'#e9eef5','#495057':'#b6c0cc','#868e96':'#8f99a8','#adb5bd':'#77828f','#ffffff':'#1c232d'
+};
+var RMAP={};
+Object.keys(MAP).forEach(function(k){RMAP[MAP[k]]=k;});
+
+function retint(){
+  var dark=html.dataset.theme==='dark';
+  var m=dark?MAP:RMAP;
+  document.querySelectorAll('svg [fill]').forEach(function(e){
+    if(e.dataset.defFilled)return;
+    var v=e.getAttribute('fill');
+    if(v&&m[v]!==undefined)e.setAttribute('fill',m[v]);
+  });
+  document.querySelectorAll('svg text').forEach(function(e){
+    if(dark){
+      if(!e.dataset.defFilled&&!e.getAttribute('fill')){
+        e.dataset.defFilled='1';
+        e.setAttribute('fill','#e9eef5');
+      }
+    }else if(e.dataset.defFilled){
+      e.removeAttribute('fill');
+      delete e.dataset.defFilled;
+    }
+  });
+  document.querySelectorAll('svg [stroke]').forEach(function(e){
+    var v=e.getAttribute('stroke');
+    if(v&&m[v]!==undefined)e.setAttribute('stroke',m[v]);
+  });
+}
+
+icon();
+if(!isA4&&html.dataset.theme==='dark')retint();
+
+if(window.matchMedia){
+  var stored=null;
+  try{stored=localStorage.getItem(KEY);}catch(e){}
+  var mq=window.matchMedia('(prefers-color-scheme: dark)');
+  if(!stored&&mq.addEventListener){
+    mq.addEventListener('change',function(e){
+      html.dataset.theme=e.matches?'dark':'light';
+      icon();
+      if(!isA4)retint();
+    });
+  }
+}
+})();
+</script>
+</body>
+</html>
+
+
