@@ -55,6 +55,6 @@ npm run preview    # 本地预览构建产物
 
 ## 部署
 
-`npm run build` 产出 `dist/` 后，用任意静态托管部署（Cloudflare Pages / GitHub Pages）即可。
+`npm run build` 产出 `dist/` 后，用 Cloudflare 官方 CLI 部署：`npx cf pages deploy dist --project-name sh-junior-school-lab`（cf 为 Cloudflare 统一命令行，替代旧版 wrangler；DNS 受限网络下需设 HTTPS_PROXY 与 NODE_USE_ENV_PROXY=1）。
 
 > AI生成
