@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-const footer = `中国历史第一册（五四学制·人教版）配套练习部分 · 2026 · 共 59 页 · 答案供做完核对用 · 返回站点首页`;
+const footer = '中国历史第一册（五四学制·人教版）配套练习部分 · 2026 · 共 59 页 · 答案供做完核对用 · 返回站点首页';
+const sidebarLinks = [
+  { label: '中国历史第一册 · 配套练习部分（2026 年版）', href: '/history/chinese-history-book1-practice-2026.html', current: false },
+];
 ---
 
 <BaseLayout
@@ -10,6 +13,7 @@ const footer = `中国历史第一册（五四学制·人教版）配套练习�
   heroTitle="中国历史第一册 · 配套练习部分"
   heroText="配套《练习部分》2026 年版全 59 页，题目图片 + 折叠答案，做完再核对。"
   footer={footer}
+  sidebarLinks={sidebarLinks}
 >
   <section>
     <div class="sec-h"><span class="no">01</span><h2>配套练习部分</h2><div class="line"></div></div>

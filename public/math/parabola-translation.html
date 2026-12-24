@@ -51,9 +51,21 @@ input[type=range]{width:100%;accent-color:#495057;cursor:pointer}
 .foot{font-size:12.5px;color:var(--muted);margin-top:18px;text-align:center}
 </style>
 <script>(function(){try{var q=(location.search||'').match(/[?&]theme=(dark|light)/);var t=q?q[1]:(localStorage.getItem('jml-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();</script>
-<script src="../theme.js" defer></script>
+
+<link rel="stylesheet" href="/assets/shell.css">
 </head>
 <body>
+<div class="jml-topbar">
+  <div class="jml-topbar-left">
+    <button class="jml-toggle" id="jmlSidebarToggle" aria-label="折叠/展开导航栏">☰</button>
+    <span class="jml-site">初中各科学习实验室</span>
+    <span class="jml-page">抛物线平移演示器</span>
+  </div>
+  <button class="jml-theme" aria-label="切换亮色/暗色主题">☾</button>
+</div>
+<div class="jml-shell">
+  <aside class="jml-sidebar" id="jmlSidebar"><nav class="jml-nav"><ul class="jml-list"><li><a href="/math/parabola-translation.html" class="current">抛物线平移演示器</a></li><li><a href="/math/inverse-function.html">反比例函数与图像</a></li><li><a href="/math/problem-26-3.html">二次函数压轴题 26(3)</a></li><li><a href="/math/absolute-value-a4.html">绝对值练习 A4</a></li><li><a href="/math/midterm-yangpu-2025.html">期中卷 2025 杨浦</a></li><li><a href="/math/midterm-2026.html">期中卷 2026 调研</a></li><li><a href="/math/midterm-yangpu-2024.html">期中卷 2024 杨浦</a></li><li><a href="/math/dodecahedron.html">正十二面体与欧拉公式</a></li><li><a href="/math/equilateral-cross-hand.html">斜十字架与手拉手</a></li></ul></nav></aside>
+  <div class="jml-content">
 <div class="wrap">
  <h1>抛物线平移演示器</h1>
  <p class="sub">顶点式 y = a(x − h)² + k —— 拖动右侧三个滑块，看抛物线、顶点、对称轴和公式怎样同步变化。</p>
@@ -284,5 +296,9 @@ Array.prototype.forEach.call(document.querySelectorAll('.exs .btn'),function(b){
 render();
 })();
 </script>
+</div>
+<button class="jml-top" id="jmlTop" aria-label="回到顶部">↑</button>
+<script src="/assets/shell.js"></script>
 </body>
 </html>
+

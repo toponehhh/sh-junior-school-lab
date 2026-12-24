@@ -38,9 +38,21 @@ tbody tr.sel{background:#f1f3f5}
 .foot li{margin:3px 0}
 </style>
 <script>(function(){try{var q=(location.search||'').match(/[?&]theme=(dark|light)/);var t=q?q[1]:(localStorage.getItem('jml-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();</script>
-<script src="../theme.js" defer></script>
+
+<link rel="stylesheet" href="/assets/shell.css">
 </head>
 <body>
+<div class="jml-topbar">
+  <div class="jml-topbar-left">
+    <button class="jml-toggle" id="jmlSidebarToggle" aria-label="折叠/展开导航栏">☰</button>
+    <span class="jml-site">初中各科学习实验室</span>
+    <span class="jml-page">二次函数压轴题 26(3)</span>
+  </div>
+  <button class="jml-theme" aria-label="切换亮色/暗色主题">☾</button>
+</div>
+<div class="jml-shell">
+  <aside class="jml-sidebar" id="jmlSidebar"><nav class="jml-nav"><ul class="jml-list"><li><a href="/math/parabola-translation.html">抛物线平移演示器</a></li><li><a href="/math/inverse-function.html">反比例函数与图像</a></li><li><a href="/math/problem-26-3.html" class="current">二次函数压轴题 26(3)</a></li><li><a href="/math/absolute-value-a4.html">绝对值练习 A4</a></li><li><a href="/math/midterm-yangpu-2025.html">期中卷 2025 杨浦</a></li><li><a href="/math/midterm-2026.html">期中卷 2026 调研</a></li><li><a href="/math/midterm-yangpu-2024.html">期中卷 2024 杨浦</a></li><li><a href="/math/dodecahedron.html">正十二面体与欧拉公式</a></li><li><a href="/math/equilateral-cross-hand.html">斜十字架与手拉手</a></li></ul></nav></aside>
+  <div class="jml-content">
 <div class="wrap">
  <h1>第 26 题（3）示意图：△MNO 为等腰直角三角形，∠NMO = 90°</h1>
  <p class="sub">抛物线 y = −x² + 2x + 3（过 A(−1, 0)、B(3, 0)、C(0, 3)，对称轴 x = 1，顶点 (1, 4)）。M 在对称轴上，N 在抛物线上，且 MN = MO、MN ⊥ MO —— 满足条件的 N 共有 4 个，恰好分布在四个象限。</p>
@@ -240,5 +252,9 @@ var h=String(location.hash||'').replace('#','');
 if(h==='1'||h==='2'||h==='3'||h==='4'){setMode(h);}
 })();
 </script>
+</div>
+<button class="jml-top" id="jmlTop" aria-label="回到顶部">↑</button>
+<script src="/assets/shell.js"></script>
 </body>
 </html>
+

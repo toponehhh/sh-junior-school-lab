@@ -1,6 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-const footer = `上海初中各科学习实验室 · 门户 · 纯原生 HTML/CSS/JS · 零外部依赖 · 离线可用`;
+const footer = '上海初中各科学习实验室 · 门户 · 纯原生 HTML/CSS/JS · 零外部依赖 · 离线可用';
+const sidebarLinks = [
+  { label: '数学实验室', href: '/math/', current: false },
+  { label: '历史练习册', href: '/history/', current: false },
+];
 ---
 
 <BaseLayout
@@ -10,6 +14,7 @@ const footer = `上海初中各科学习实验室 · 门户 · 纯原生 HTML/CS
   heroTitle="初中各科学习实验室"
   heroText="把课本里『看不见、动不起来』的内容，变成能拖、能玩、能打印的网页。每个页面零依赖，双击即用。"
   footer={footer}
+  sidebarLinks={sidebarLinks}
 >
   <section>
     <div class="sec-h"><span class="no">01</span><h2>科目</h2><div class="line"></div></div>

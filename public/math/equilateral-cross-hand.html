@@ -175,9 +175,21 @@ footer{margin-top:40px;text-align:center;color:var(--ink2);font-size:12.5px;line
 }
 </style>
 
-<script src="../theme.js" defer></script>
+
+<link rel="stylesheet" href="/assets/shell.css">
 </head>
 <body>
+<div class="jml-topbar">
+  <div class="jml-topbar-left">
+    <button class="jml-toggle" id="jmlSidebarToggle" aria-label="折叠/展开导航栏">☰</button>
+    <span class="jml-site">初中各科学习实验室</span>
+    <span class="jml-page">斜十字架与手拉手</span>
+  </div>
+  <button class="jml-theme" aria-label="切换亮色/暗色主题">☾</button>
+</div>
+<div class="jml-shell">
+  <aside class="jml-sidebar" id="jmlSidebar"><nav class="jml-nav"><ul class="jml-list"><li><a href="/math/parabola-translation.html">抛物线平移演示器</a></li><li><a href="/math/inverse-function.html">反比例函数与图像</a></li><li><a href="/math/problem-26-3.html">二次函数压轴题 26(3)</a></li><li><a href="/math/absolute-value-a4.html">绝对值练习 A4</a></li><li><a href="/math/midterm-yangpu-2025.html">期中卷 2025 杨浦</a></li><li><a href="/math/midterm-2026.html">期中卷 2026 调研</a></li><li><a href="/math/midterm-yangpu-2024.html">期中卷 2024 杨浦</a></li><li><a href="/math/dodecahedron.html">正十二面体与欧拉公式</a></li><li><a href="/math/equilateral-cross-hand.html" class="current">斜十字架与手拉手</a></li></ul></nav></aside>
+  <div class="jml-content">
 <header>
   <div class="wrap">
     <div class="h-title">斜十字架与手拉手专题：等边三角形三问
@@ -934,5 +946,9 @@ C.all = C.equi && C.bd_ce && C.afe60 && C.afb120 && C.theta && C.ad_be &&
 window.__MATH_CHECKS__ = C;
 })();
 </script>
+</div>
+<button class="jml-top" id="jmlTop" aria-label="回到顶部">↑</button>
+<script src="/assets/shell.js"></script>
 </body>
 </html>
+
