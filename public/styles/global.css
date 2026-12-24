@@ -3,3 +3,22 @@
 .content{min-height:60vh}
 a{text-decoration:none}
 a:hover{text-decoration:underline}
+/* 深色模式 Bootstrap 组件覆盖（.astro 页面） */
+html[data-theme=dark] .text-bg-light{background-color:#1e2833!important;color:#aeb9c6!important}
+html[data-theme=dark] .text-bg-secondary{background-color:#1e2833!important;color:#aeb9c6!important}
+html[data-theme=dark] .text-bg-primary{background-color:#15273d!important;color:#5c9ded!important}
+html[data-theme=dark] .text-bg-success{background-color:#12352c!important;color:#38d9a9!important}
+html[data-theme=dark] .text-bg-warning{background-color:#3a2a14!important;color:#ffa94d!important}
+html[data-theme=dark] .text-bg-danger{background-color:#3d1c28!important;color:#f783ac!important}
+html[data-theme=dark] .badge{background-color:#1e2833!important}
+html[data-theme=dark] .card{background-color:var(--card)!important}
+html[data-theme=dark] .table{--bs-table-bg:#161d26;--bs-table-color:#e9eef5;--bs-table-striped-bg:#1c2430;--bs-table-hover-bg:#1e2833}
+html[data-theme=dark] .btn-outline-primary{color:#5c9ded!important;border-color:#5c9ded!important}
+html[data-theme=dark] .btn-outline-primary:hover{background-color:#15273d!important;color:#fff!important}
+html[data-theme=dark] .btn-outline-light{color:#aeb9c6!important;border-color:#3a4959!important}
+html[data-theme=dark] .btn-outline-light:hover{background-color:#1e2833!important;color:#fff!important}
+html[data-theme=dark] .bg-body-tertiary{background-color:#161d26!important}
+html[data-theme=dark] .navbar{background-color:#0d1117!important}
+html[data-theme=dark] .text-body-secondary{color:#aeb9c6!important}
+html[data-theme=dark] .text-muted{color:#8f99a8!important}
+html[data-theme=dark] .form-select,.form-control{background-color:#161d26!important;color:#e9eef5!important;border-color:#2a3441!important}
