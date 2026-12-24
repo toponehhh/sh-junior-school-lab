@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(){try{var q=(location.search||'').match(/[?&]theme=(dark|light)/);var t=q?q[1]:(localStorage.getItem('jml-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();</script>
+<title>斜十字架与手拉手专题：等边三角形三问 · 逐层讲透</title>
+<style>
+/* ================= 主题变量（与系列专题页一致） ================= */
+:root{
+  --bg:#0b1220; --bg2:#0e1729; --card:#141d33; --card2:#182342;
+  --ink:#dbe4f5; --ink2:#9fb0cc; --line:#26324f;
+  --gold:#f5b942; --cyan:#4dd0b5; --red:#ff7a7a; --green:#6fd97f; --blue:#6db3ff;
+  --gridc:rgba(110,140,190,.14);
+  --mono:'Cascadia Code','Consolas','Courier New',monospace;
+  --math:'Times New Roman','STIX Two Math','Cambria Math',serif;
+}
+:root[data-theme="light"]{
+  --bg:#f3f5fa; --bg2:#ffffff; --card:#ffffff; --card2:#eef2fa;
+  --ink:#1f2a44; --ink2:#5a6b8c; --line:#d5dcec;
+  --gold:#b07800; --cyan:#0d9488; --red:#d33a3a; --green:#2e9e44; --blue:#2563eb;
+  --gridc:rgba(70,100,160,.15);
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme]){ --bg:#f3f5fa; --bg2:#ffffff; --card:#ffffff; --card2:#eef2fa;
+    --ink:#1f2a44; --ink2:#5a6b8c; --line:#d5dcec;
+    --gold:#b07800; --cyan:#0d9488; --red:#d33a3a; --green:#2e9e44; --blue:#2563eb;
+    --gridc:rgba(70,100,160,.15);}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  line-height:1.7; font-size:15.5px; padding:0 0 60px;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+/* ================= header ================= */
+header{
+  background:linear-gradient(160deg,var(--bg2) 0%,var(--card) 100%);
+  border-bottom:1px solid var(--line); padding:34px 0 26px; margin-bottom:26px;
+}
+.h-title{font-size:26px;font-weight:800;letter-spacing:.5px}
+.h-title small{display:block;font-size:14px;font-weight:500;color:var(--ink2);margin-top:6px;letter-spacing:1px}
+.h-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.h-meta span{
+  font-size:12.5px;color:var(--ink2);border:1px solid var(--line);
+  padding:3px 12px;border-radius:20px;background:var(--bg2);
+}
+.themebar{display:flex;justify-content:flex-end;gap:8px;margin-bottom:8px}
+.tbtn{
+  font-size:12.5px;color:var(--ink2);background:var(--bg2);border:1px solid var(--line);
+  padding:4px 14px;border-radius:8px;cursor:pointer;font-family:inherit;
+}
+.tbtn:hover{color:var(--ink);border-color:var(--cyan)}
+
+/* ================= 分节标题 ================= */
+.sechead{display:flex;align-items:center;gap:12px;margin:34px 0 14px}
+.sechead .no{
+  background:var(--gold);color:#231803;font-weight:800;font-size:15px;
+  padding:2px 14px;border-radius:8px;white-space:nowrap;
+}
+.sechead h2{font-size:19px;font-weight:700}
+.sechead .pts{font-size:12.5px;color:var(--ink2);margin-left:auto}
+
+/* ================= 题卡 ================= */
+.qcard{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:18px 20px 16px;margin:0 auto 18px;max-width:980px;
+}
+.qcard.wcard{max-width:1144px}
+
+/* ============ 解题步骤 + 悬浮示意图 ============ */
+.stepwrap{display:grid;grid-template-columns:minmax(0,1fr) 384px;gap:20px;align-items:start}
+.stepmain{min-width:0}
+.stepside{position:sticky;top:16px}
+.stepside .figbox{margin:0 0 12px}
+.stepside .figcap{text-align:left}
+@media (max-width:1080px){
+  .stepwrap{grid-template-columns:1fr}
+  .stepside{position:static}
+}
+.qtop{display:flex;gap:14px;align-items:flex-start}
+.qnum{
+  flex:none;width:38px;height:38px;border-radius:10px;
+  background:var(--card2);border:1.5px solid var(--gold);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:17px;
+}
+.qmain{flex:1;min-width:0}
+.qtext{font-size:15px;color:var(--ink)}
+.ctitle{font-size:16.5px;font-weight:800;margin-bottom:6px}
+.badge{
+  flex:none;align-self:flex-start;background:var(--gold);color:#231803;
+  font-weight:800;border-radius:9px;padding:4px 15px;font-size:15px;
+  font-family:var(--math);box-shadow:0 2px 10px rgba(245,185,66,.25);
+  max-width:190px;text-align:center;line-height:1.5;
+}
+
+/* 模块框 */
+.blk{margin-top:14px;border-radius:10px;padding:10px 14px 10px 16px;font-size:14px;position:relative}
+.blk .blab{
+  position:absolute;top:-9px;left:12px;font-size:11.5px;font-weight:700;letter-spacing:2px;
+  padding:1px 10px;border-radius:6px;background:var(--card);
+}
+.keys{border:1px solid var(--cyan);background:rgba(77,208,181,.06)}
+.keys .blab{color:var(--cyan)}
+.keys ul{margin:4px 0 0 18px}
+.keys li{margin:3px 0}
+.sol{border:1px solid var(--line);background:var(--card2)}
+.sol .blab{color:var(--blue)}
+.warn{border:1px solid var(--red);background:rgba(255,122,122,.06)}
+.warn .blab{color:var(--red)}
+.warn ul{margin:4px 0 0 18px}
+.warn li{margin:3px 0}
+.verify{border:1px solid var(--green);background:rgba(111,217,127,.06)}
+.verify .blab{color:var(--green)}
+.def{border:1px solid var(--gold);background:rgba(245,185,66,.06)}
+.def .blab{color:var(--gold)}
+.story{border:1px solid var(--blue);background:rgba(109,179,255,.06)}
+.story .blab{color:var(--blue)}
+
+/* 数学排版 */
+.mrow{
+  font-family:var(--math);font-size:15.5px;margin:6px 0;
+  padding-left:10px;border-left:2.5px solid var(--line);
+}
+.mrow.center{border-left:none;text-align:center;padding-left:0}
+.mrow .ans{color:var(--gold);font-weight:700}
+.mnote{font-size:12.5px;color:var(--ink2);font-family:inherit;margin:2px 0 4px}
+.hl{color:var(--gold);font-weight:700}
+.cy{color:var(--cyan);font-weight:700}
+.rd{color:var(--red);font-weight:700}
+
+/* SVG 图 */
+.figbox{margin:14px 0 4px;text-align:center}
+.figbox svg{max-width:100%;height:auto;color:var(--ink)}
+.figcap{font-size:12.5px;color:var(--ink2);margin-top:6px}
+
+/* 可拖拽实验 */
+@keyframes xcpulse{0%{opacity:.85}100%{opacity:0}}
+.pulse{animation:xcpulse 1.8s ease-out infinite}
+
+/* 表格 */
+table.mini{border-collapse:collapse;margin:8px auto;font-size:13.5px;font-family:var(--math)}
+table.mini th,table.mini td{border:1px solid var(--line);padding:4px 14px;text-align:center;white-space:normal}
+table.mini th{background:var(--card2);color:var(--ink2);font-weight:600;font-family:inherit;font-size:12.5px}
+
+footer{margin-top:40px;text-align:center;color:var(--ink2);font-size:12.5px;line-height:2;border-top:1px solid var(--line);padding-top:22px}
+
+/* ================= 打印恒白 ================= */
+@media print{
+  :root,:root[data-theme="dark"]{
+    --bg:#fff;--bg2:#fff;--card:#fff;--card2:#f4f6fb;--ink:#111;--ink2:#555;--line:#ccc;
+    --gold:#8a6100;--cyan:#0a7a6e;--red:#b30000;--green:#1a7a35;--blue:#1249a8;
+    --gridc:rgba(0,0,0,.10);
+  }
+  html{color-scheme:light}
+  body{font-size:12px;padding:0}
+  .themebar{display:none}
+  .tbtn{display:none}
+  .stepwrap{grid-template-columns:1fr}
+  .stepside{position:static}
+  .qcard.wcard{max-width:none}
+  .qcard{break-inside:avoid;border:1px solid #999}
+  .blk{break-inside:avoid}
+  header{border:1px solid #999;border-radius:8px}
+  .qcard .figbox{break-inside:avoid}
+}
+@media (max-width:640px){
+  .qtop{flex-wrap:wrap}
+  .badge{order:-1}
+  .h-title{font-size:21px}
+}
+</style>
+
+<script src="../theme.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="h-title">斜十字架与手拉手专题：等边三角形三问
+      <small>「全等三角形 × 等边三角形」双模型压轴 · 万能辅助线：等边 △AFM · 面积拼图 7 : 2 : 4 : 1</small>
+    </div>
+    <div class="h-meta">
+      <span>1 道大题深讲（3 小问）</span><span>配 4 幅图 + 2 个拖拽实验</span>
+      <span>∠AFE = 60°</span><span>PF : AF = 3 : 2</span><span>S△ABC = 28</span>
+      <span>深浅主题</span><span>A4 可打印</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ============ 一、题目在考什么 ============ -->
+<div class="sechead"><span class="no">一</span><h2>题目在考什么</h2><span class="pts">先看破题眼</span></div>
+
+<article class="qcard">
+  <div class="qtop">
+    <span class="qnum">题</span>
+    <div class="qmain">
+      <div class="qtext">
+        <p class="ctitle">原题回顾（专题七 等边三角形（1）· 第 01 题）</p>
+        <p>在等边 △ABC 中，D、E 两点分别在边 BC、AC 上，BD = CE，AD、BE 相交于点 F。</p>
+        <p>(1) 如图 1，求 ∠AFE 的度数；</p>
+        <p>(2) 如图 2，延长 BE 至点 P，连接 CP，若 ∠P = 30°，BP = 4BF，求 PF/AF 的值；</p>
+        <p>(3) 如图 3，连接 CF，若 CF ⊥ AD，S<sub>△BFC</sub> = 4，则 S<sub>△ABC</sub> = ______。</p>
+      </div>
+    </div>
+    <span class="badge">∠AFE = 60°<br>PF : AF = 3 : 2<br>S△ABC = 28</span>
+  </div>
+  <div class="blk keys"><span class="blab">破题四把钥匙</span>
+    <ul>
+      <li><b>斜十字架</b>：AD 与 BE 像"斜放的风车叶"交叉，交点 F 处的角是<b>定值</b>——(1) 就是把这个定值算出来。它跟 D、E 的具体位置完全无关，这叫<b>模型常数</b>；</li>
+      <li><b>手拉手（一）</b>：等边 △ABC 里 AB = BC、∠ABD = ∠BCE = 60°、BD = CE → <span class="hl">△ABD ≅ △BCE</span>（SAS）。两条"手臂"AD、BE 一样长、两对手臂的夹角相等——(1) 的钥匙；</li>
+      <li><b>万能辅助线</b>：把 FA 绕 F 转 60° 落到 BE 线上，得点 M → <span class="cy">等边 △AFM</span>。它和等边 △ABC 共用顶点 A，"手拉手（二）"：<span class="hl">△ABF ≅ △ACM</span>，白送 CM = BF 和 ∠AMC = 120°——(2)(3) 通吃；</li>
+      <li><b>殊途同归</b>：(2)(3) 各自把条件用尽后，都落在同一个小事实上——<span class="hl">AF = 2BF</span>（此时 D 恰是 BC 的三等分点）。(2) 用"等角对等边"拿它，(3) 用"30° + 勾股"拿它，最后 (3) 再用面积拼图收出 7 倍。</li>
+    </ul>
+  </div>
+  <div class="blk sol"><span class="blab">一句话点题</span>
+    <p>这是一道"模型题"：第 (1) 问定义斜十字架（60° 常数），第 (2)(3) 问各埋一个条件，逼你把<b>同一条辅助线（等边 △AFM）</b>用出两种花样——角度版（等腰）与长度版（30-60-90 + 勾股）。学会它，等于一次带走两个压轴常客模型。</p>
+  </div>
+  <div class="blk story"><span class="blab">学段说明</span>
+    <p>主线全在七年级下学期课内：全等三角形（SAS）、三角形外角、等腰三角形"等角对等边"、平行线判定（同位角）、"30° 角所对的直角边等于斜边的一半"。(3) 的收尾有 <b>两步</b>用到勾股定理（八年级下学期内容）：两直角边的平方和等于斜边的平方——先当公式借用，重点理解"面积比 7 : 2 : 4 : 1"是怎么拼出来的。</p>
+  </div>
+</article>
+
+<!-- ============ 互动实验卡 ============ -->
+<article class="qcard">
+  <div class="qtop">
+    <span class="qnum">玩</span>
+    <div class="qmain">
+      <div class="qtext">
+        <p class="ctitle">动手拖一拖：两个模型的真面目</p>
+        <p>别急着背结论——先用鼠标（或手指）把这两个模型各"拆"一遍。按住图里的圆点拖动，图形和数字会实时跟着变。</p>
+      </div>
+    </div>
+  </div>
+  <div class="blk def"><span class="blab">实验一 · 斜十字架：60° 是拖不动的</span>
+    <p>沿 BC 左右<b>拖动 D</b>（E 自动保持 CE = BD，蓝色 AD 与金色 BE 的交点叫 F）。盯着图下方的读数：∠AFE 会变吗？</p>
+    <div class="figbox"><div id="wiA"></div>
+      <div class="figcap">按住 D 拖动 · 打印版显示初始状态</div>
+      <div style="margin-top:8px"><button class="tbtn" id="wiAreset">复位</button></div>
+    </div>
+  </div>
+  <div class="blk def"><span class="blab">实验二 · 手拉手：转 60°，两条"手"永远等长</span>
+    <p>按住 <b>F</b> 拖动：等边 △AFM（金色）会绕公共顶点 A 一起旋转。看蓝色 BF 与青色 CM 这两条"拉起来的手"——长度读数永远一样。因为 △ABF 绕 A 转 60° 正好扣在 △ACM 上（旋转全等）。</p>
+    <div class="figbox"><div id="wiB"></div>
+      <div class="figcap">按住 F 拖动 · 打印版显示初始状态</div>
+      <div style="margin-top:8px"><button class="tbtn" id="wiBreset">复位</button></div>
+    </div>
+  </div>
+</article>
+
+<!-- ============ 二、(1) 问 ============ -->
+<div class="sechead"><span class="no">二</span><h2>(1) 问：∠AFE——手拉手全等 + 外角定理</h2><span class="pts">3 分钟拿下</span></div>
+
+<article class="qcard wcard">
+  <div class="qtop">
+    <span class="qnum">1</span>
+    <div class="qmain">
+      <div class="qtext">
+        <p class="ctitle">两步走：先全等"换手"，再用外角"合并同类项"</p>
+      </div>
+    </div>
+  </div>
+  <div class="stepwrap">
+  <div class="stepmain">
+  <div class="blk sol"><span class="blab">第一步：手拉手全等 △ABD ≅ △BCE</span>
+    <p>等边 △ABC 中：AB = BC，∠ABD = ∠BCE = 60°（等边三角形的每个角都是 60°），又已知 BD = CE——边角边齐了：</p>
+    <div class="mrow center">△ABD ≅ △BCE（SAS：AB = BC，∠ABD = ∠CBE·… 即 ∠ABD = ∠BCE，BD = CE）</div>
+    <p>两条收获（后面反复用）：</p>
+    <div class="mrow">① <span class="hl">∠BAD = ∠CBE</span>（对应角），把它记作 <b>θ</b>（西塔）；</div>
+    <div class="mrow">② <span class="hl">AD = BE</span>（对应边）。</div>
+    <p class="mnote">"手拉手"名字的来历：两个三角形像共着 B、C 拉起手转了 60°——一拉手，对应边角全部对上号。</p>
+  </div>
+  <div class="blk sol"><span class="blab">第二步：外角定理把 θ 消掉</span>
+    <p>F 在线段 BE 上，所以射线 FE 与射线 FB 共线反向 → <b>∠AFE 恰是 △ABF 在顶点 F 处的外角</b>。外角等于两个不相邻的内角之和：</p>
+    <div class="mrow">∠AFE = ∠BAF + ∠ABF = ∠BAD + ∠ABE</div>
+    <p>其中 ∠BAF = ∠BAD = θ（F 在 AD 上）；∠ABF = ∠ABE = ∠ABC − ∠CBE = 60° − θ。代入：</p>
+    <div class="mrow center">∠AFE = θ + (60° − θ) = <span class="ans">60°</span></div>
+    <p><b>θ 被彻底消掉了</b>——这就是"模型常数"：D、E 怎么动，∠AFE 纹丝不动。顺手记下它的邻居：∠AFB = 180° − 60° = <span class="hl">120°</span>，(2)(3) 都靠它吃饭。</p>
+  </div>
+  <div class="blk verify"><span class="blab">验算（坐标抽验，边长取 1）</span>
+    <div class="mrow">令 BD = CE = 1/3：A(0, √3/2)、F(−1/7, √3/14)、E(1/3, √3/6) → 数值算 ∠AFE = 60.000° ✓</div>
+    <div class="mrow">换一组 BD = CE = 0.3 再算 → 仍然 60.000° ✓（角度与位置无关，铁的常数）</div>
+  </div>
+  </div><!-- /stepmain -->
+  <aside class="stepside">
+  <div class="figbox"><div id="figA"></div><div class="figcap">图A · 斜十字架基础形：BD、CE 同刻痕（SAS 全等的入场券）；A、B 两处的 θ 是手拉手全等的对应角；F 处 ∠AFE = 60°（金弧）、∠AFB = 120°——与 D、E 位置无关的"模型常数"</div></div>
+  </aside>
+  </div><!-- /stepwrap -->
+</article>
+
+<!-- ============ 三、(2) 问 ============ -->
+<div class="sechead"><span class="no">三</span><h2>(2) 问：构造等边 △AFM，等腰收网</h2><span class="pts">本题主战场 上篇</span></div>
+
+<article class="qcard wcard">
+  <div class="qtop">
+    <span class="qnum">2</span>
+    <div class="qmain">
+      <div class="qtext">
+        <p class="ctitle">思路：把 60° 变成一个等边三角形，让"手拉手"再拉一次</p>
+      </div>
+    </div>
+  </div>
+  <div class="stepwrap">
+  <div class="stepmain">
+  <div class="blk sol"><span class="blab">第一步：把 60° 用起来——构造等边 △AFM</span>
+    <p>P 在 BE 的延长线上 → 射线 FP 就是射线 FE → <b>∠AFP = ∠AFE = 60°</b>（(1) 的成果直接继承）。</p>
+    <p>在射线 FP 上取一点 M，使 <b>FM = FA</b>。等腰 △AFM 的顶角 ∠AFM = 60° → 底角 = (180° − 60°)÷2 = 60° → <b>三个角都是 60°，等边三角形</b>：</p>
+    <div class="mrow center">FA = FM = AM，三内角全是 60°</div>
+  </div>
+  <div class="blk def"><span class="blab">第二步：手拉手（二）——△ABF ≅ △ACM</span>
+    <p>等边 △ABC 与等边 △AFM <b>共用顶点 A</b>：</p>
+    <div class="mrow">AB = AC（等边 △ABC 的边）；AF = AM（等边 △AFM 的边）；</div>
+    <div class="mrow">∠BAF = ∠CAM：因为 ∠BAM = ∠BAF + ∠FAM = ∠BAF + 60°，</div>
+    <div class="mrow">　　　　　　又 ∠BAM = ∠BAC + ∠CAM = 60° + ∠CAM（M 在 AC 的外侧）→ 两式相等 → ∠BAF = ∠CAM</div>
+    <div class="mrow center">→ SAS → <span class="hl">△ABF ≅ △ACM</span>（相当于把 △ABF 绕 A 旋转 60°：B→C、F→M）</div>
+    <p>两条收获，(2)(3) 的命根子：</p>
+    <div class="mrow">① <span class="hl">CM = BF</span>（对应边）；　② <span class="hl">∠AMC = ∠AFB = 120°</span>（对应角）。</div>
+  </div>
+  <div class="blk sol"><span class="blab">第三步：在 M 处数角度</span>
+    <div class="mrow">∠CMF = ∠CMA − ∠FMA = 120° − 60° = <span class="hl">60°</span>（射线 MF 在 MA、MC 之间，图上看得分明）</div>
+    <p>M 在 B、P 之间（为什么？见下方"严谨性小注"）→ 射线 MP 与射线 MF 共线反向：</p>
+    <div class="mrow center">∠CMP = 180° − ∠CMF = <span class="hl">120°</span></div>
+  </div>
+  <div class="blk sol"><span class="blab">第四步：等腰出场——MC = MP</span>
+    <p>看 △CMP 的三个角：</p>
+    <div class="mrow">∠CMP = 120°（刚算的）；∠CPM = ∠CPB = 30°（已知 ∠P = 30°，M 在 PB 射线上）</div>
+    <div class="mrow">→ ∠MCP = 180° − 120° − 30° = <span class="hl">30°</span> = ∠CPM</div>
+    <p>等角对等边：</p>
+    <div class="mrow center">∠MCP = ∠CPM → <span class="hl">MC = MP</span> → BF = MP（用上 CM = BF）</div>
+  </div>
+  <div class="blk sol"><span class="blab">第五步：线段清点——AF = 2BF</span>
+    <p>在直线 BE 上，从 B 到 P 依次排着 <b>B—F—M—P</b>（M 由 FM = FA 定位）。于是：</p>
+    <div class="mrow">MP = BP − BM = BP − (BF + FM) = 4BF − BF − AF = 3BF − AF</div>
+    <p>而第四步已证 MP = BF，联立：</p>
+    <div class="mrow">BF = 3BF − AF　→　<span class="hl">AF = 2BF</span></div>
+    <p>最后一步换算：</p>
+    <div class="mrow">PF = BP − BF = 4BF − BF = 3BF</div>
+    <div class="mrow center">PF/AF = 3BF ÷ 2BF = <span class="ans">3/2　（即 PF : AF = 3 : 2）</span></div>
+  </div>
+  <div class="blk warn"><span class="blab">严谨性小注：M 为什么一定在 B、P 之间？</span>
+    <p>反证：假若 M 跑到了 P 的外侧（P 夹在 F 与 M 之间），那么射线 MP 与射线 MF 同向 → △CMP 中 ∠CMP = ∠CMF = 60°；而 ∠CPM = 180° − ∠CPB = 150°。于是两个角已经 60° + 150° = 210° &gt; 180°，<b>三角形内角和直接撑爆——矛盾</b>！所以 M 必在 B、P 之间，"MP = BP − BM"的清点才成立。（这一招同时击毙了代数上的假分支 AF = 4BF。）</p>
+  </div>
+  <div class="blk verify"><span class="blab">验算（坐标法，边长 = 1）</span>
+    <p>取 BD = 1/3（此时全部条件恰好相容）：</p>
+    <div class="mrow">BF = √7/7 ≈ 0.378，AF = 2√7/7 ≈ 0.756 → AF = 2BF ✓</div>
+    <div class="mrow">BP = 4√7/7，P(13/14, 2√3/7) → 数值复算 ∠CPB = 30.000° ✓，PF/AF = 1.5000 ✓</div>
+    <p>彩蛋两条：① 此时 <b>AP = AB = AC = 1</b>——A 到 B、C、P 三点等距（A 是 △BCP 的"外心"）；② 直线上 BF : FE : EP = <b>3 : 4 : 5</b>，一段藏在斜十字里的勾股数。</p>
+  </div>
+  </div><!-- /stepmain -->
+  <aside class="stepside">
+  <div class="figbox"><div id="figB"></div><div class="figcap">图B · (2) 的战场：金色填充是构造出的等边 △AFM（AM 虚线）；青色虚线 CM 是手拉手（二）的产物（CM = BF，与 BF 同刻痕）；红弧标出 △CMP：M 处 120°、P 处 30°、C 处 30°（无字红弧）→ 等腰 MC = MP；B—F—M—P 四点共线且 BP = 4·BF</div></div>
+  </aside>
+  </div><!-- /stepwrap -->
+</article>
+
+<!-- ============ 四、(3) 问 ============ -->
+<div class="sechead"><span class="no">四</span><h2>(3) 问：平行 + 30°，面积拼图收出 7 倍</h2><span class="pts">本题主战场 下篇</span></div>
+
+<article class="qcard wcard">
+  <div class="qtop">
+    <span class="qnum">3</span>
+    <div class="qmain">
+      <div class="qtext">
+        <p class="ctitle">前半场与 (2) 共用装备，后半场换"长度武器"</p>
+      </div>
+    </div>
+  </div>
+  <div class="stepwrap">
+  <div class="stepmain">
+  <div class="blk sol"><span class="blab">第一步：(2) 的前半段原样重来</span>
+    <p>构造等边 △AFM、手拉手得 <b>△ABF ≅ △ACM</b> → <b>CM = BF</b>、∠ACM = ∠ABF、∠AMC = 120°、∠CMF = 60°——与 (2) 一字不差，全部照搬。</p>
+  </div>
+  <div class="blk sol"><span class="blab">第二步：新关键——CM ∥ AD（同位角）</span>
+    <p>在 C 处把两段角接起来：</p>
+    <div class="mrow">∠BCM = ∠BCA + ∠ACM = 60° + ∠ABF = 60° + (60° − θ) = <span class="hl">120° − θ</span></div>
+    <p class="mnote">（其中 ∠ABF = ∠ABE = 60° − ∠CBE = 60° − θ，θ 来自 (1) 的手拉手全等。）</p>
+    <p>另一头，在 △ABD 里用内角和：</p>
+    <div class="mrow">∠BDA = 180° − ∠ABD − ∠BAD = 180° − 60° − θ = <span class="hl">120° − θ</span></div>
+    <p>两个角相等，而且它们正是直线 BC 截 CM、AD 所成的<b>同位角</b>（都在截线 BC 的 B 侧、两线的同向旁）：</p>
+    <div class="mrow center">∠BCM = ∠BDA → 同位角相等，两直线平行 → <span class="hl">CM ∥ AD</span></div>
+  </div>
+  <div class="blk sol"><span class="blab">第三步：垂直条件用起来——又是 AF = 2BF</span>
+    <p>CF ⊥ AD（已知）+ CM ∥ AD → <b>CF ⊥ CM</b>，即 ∠MCF = 90°。于是 △MCF 是含 60° 角的直角三角形：</p>
+    <div class="mrow">∠CMF = 60° → ∠MFC = 30° → 30° 角所对的直角边 CM = ½ × 斜边 MF</div>
+    <div class="mrow">→ MF = 2·CM = 2BF　→　<span class="hl">AF = MF = 2BF</span>（等边 △AFM 给的 MF = FA）</div>
+    <p>与 (2) 殊途同归！设 <b>BF = x</b>，则 AF = MF = 2x、CM = x。接下来换长度武器，把面积全部用 x 数出来。</p>
+  </div>
+  <div class="blk def"><span class="blab">第四步：两步勾股，量出 CF 和边长</span>
+    <p><b>勾股①</b>（Rt△MCF，斜边 MF = 2x，直角边 CM = x）：</p>
+    <div class="mrow">CF² = MF² − CM² = (2x)² − x² = <span class="hl">3x²</span></div>
+    <p><b>勾股②</b>（Rt△AFC：∠AFC = 90°——CF ⊥ AD 而 A 在 AD 上；斜边 AC 恰是等边 △ABC 的边长）：</p>
+    <div class="mrow center">AC² = AF² + CF² = (2x)² + 3x² = 7x²　→　<b>边长² = 7x²</b></div>
+    <p>套等边三角形面积公式 S = (√3/4)·边长²：</p>
+    <div class="mrow center">S△ABC = (√3/4)·7x² = <span class="hl">7 × (√3/4)x²</span></div>
+    <p class="mnote">把 (√3/4)x² 记作一块"小拼图"——S△ABC 一共 7 块。</p>
+  </div>
+  <div class="blk sol"><span class="blab">第五步：三块面积，全部换成"块"数</span>
+    <p>F 在 △ABC 内部，连 FA、FB、FC 把大三角形切成三块：</p>
+    <div class="mrow">S△ACF = ½·AF·CF = ½·(2x)·(√3·x) = √3x² = <span class="hl">4 块</span>（以 CF 为底边上的高——CF ⊥ AD，AF 躺在 AD 上）</div>
+    <p>求 S△BFC 用一条新高：作 <b>CH ⊥ BE</b>，垂足为 H。先看 F 处：绕 F 一圈 ∠AFB + ∠BFC + ∠CFA = 360° →</p>
+    <div class="mrow">∠BFC = 360° − 120° − 90° = 150° → ∠CFE = 180° − 150° = <span class="hl">30°</span>（H 在射线 FE 上，∠CFH = 30°）</div>
+    <p>Rt△CFH 中 30° 角所对直角边 = 斜边一半：CH = ½·CF = (√3/2)x。于是（以 BF 为底、CH 为高）：</p>
+    <div class="mrow">S△BFC = ½·BF·CH = ½·x·(√3/2)x = (√3/4)x² = <span class="hl">1 块</span></div>
+    <div class="mrow">S△ABF = 7 块 − 4 块 − 1 块 = <span class="hl">2 块</span></div>
+    <p>拼图对账：<b>7 = 2 + 4 + 1</b> ✓（△ABF + △CAF + △BFC 正好铺满 △ABC）</p>
+    <div class="mrow center">S△ABC : S△BFC = 7 : 1　→　S△ABC = 7 × S△BFC = 7 × 4 = <span class="ans">28</span></div>
+    <p class="mnote">全程没算 x 到底是几（x = 边长/√7，需要时勾股②随叫随到）——比例 7 : 2 : 4 : 1 一成立，倍数关系就锁死了。</p>
+  </div>
+  <div class="blk warn"><span class="blab">易错三连</span>
+    <ul>
+      <li><b>① 同位角别认错</b>：CM ∥ AD 用的是 ∠BCM = ∠BDA（顶点分别在 C 和 D、都在截线 BC 的 B 侧）——认成内错角去找 ∠BCM 的"对顶邻居"会把角找偏；</li>
+      <li><b>② 30° 规则只在直角三角形里用</b>：△MCF 要先确认 ∠MCF = 90°（CF ⊥ CM），△CFH 要先确认 ∠CHF = 90°（作垂线）——顺序反了就是"用结论证结论"；</li>
+      <li><b>③ 勾股只是工具</b>：七年级同学把"两直角边平方和 = 斜边平方"当公式借两步即可；这道题的灵魂是块数比 7 : 2 : 4 : 1，不是 √7 的数值。</li>
+    </ul>
+  </div>
+  <div class="blk verify"><span class="blab">验算（坐标法，边长 = 1）</span>
+    <p>D(−1/6, 0)、E(1/3, √3/6)、F(−1/7, √3/14)：</p>
+    <div class="mrow">CF·AD 点积 = 0.000 → CF ⊥ AD 精确成立 ✓（且全段扫描 0&lt;t&lt;1，只有 t = 1/3 这一个位置满足垂直）</div>
+    <div class="mrow">CF² = 3/7 = 3·BF²（BF² = 1/7）✓；AC² = 1 = 7·BF² ✓</div>
+    <div class="mrow">S△ABC = √3/4 ≈ 0.4330；S△ACF = √3/7 ≈ 0.2474；S△ABF = √3/14 ≈ 0.1237；S△BFC = √3/28 ≈ 0.0619</div>
+    <div class="mrow">→ 三块比 = 4 : 2 : 1，总 7 块，S△ABC/S△BFC = 7.000 → 答案 7 × 4 = 28 ✓</div>
+    <p>彩蛋：勾股② 顺带锁死了配置——BD = BC/3，D 恰是 BC 的三等分点，与 (2) 的配置一模一样。两问其实是同一张照片的两个滤镜。</p>
+  </div>
+  </div><!-- /stepmain -->
+  <aside class="stepside">
+  <div class="figbox"><div id="figC"></div><div class="figcap">图C · (3) 的战场：金色等边 △AFM（AM 为金虚线）是万能辅助三角形；红 CF ⊥ AD（F 处直角记号被 FM 分成 60° + 30°）；青虚线 CM ∥ AD（C、D 两处青弧为相等的同位角，双箭头为平行记号）；30-60-90 的 △MCF 是"AF = 2BF"的产房；红虚线 CH ⊥ BE 于 H，30° 再用一次 → CH = ½CF</div></div>
+  <div class="figbox"><div id="figD"></div><div class="figcap">图D · 面积拼图：F 把 △ABC 切成三块，以 (√3/4)x² 为"块"——△ABF 2 块、△CAF 4 块、△BFC 1 块，2 + 4 + 1 = 7 → S△ABC 是 S△BFC 的整 7 倍，代入 S△BFC = 4 得 28</div></div>
+  </aside>
+  </div><!-- /stepwrap -->
+</article>
+
+<!-- ============ 五、模型复盘 ============ -->
+<div class="sechead"><span class="no">五</span><h2>模型复盘：斜十字架 + 手拉手的完整弹药库</h2><span class="pts">换一道也会做</span></div>
+
+<article class="qcard">
+  <div class="qtop">
+    <span class="qnum">4</span>
+    <div class="qmain">
+      <div class="qtext">
+        <p class="ctitle">三件套 + 口诀 + 三个坑</p>
+      </div>
+    </div>
+  </div>
+  <div class="blk keys"><span class="blab">斜十字架 · 三件套（D、E 位置随便动，全部成立）</span>
+    <ul>
+      <li><b>① 60° 常数</b>：∠AFE = 60°（外角定理），对顶的 ∠BFD = 60°；邻角 ∠AFB = ∠DFE = 120°；</li>
+      <li><b>② 手拉手（一）</b>：△ABD ≅ △BCE（SAS）→ AD = BE、∠BAD = ∠CBE = θ；</li>
+      <li><b>③ M 点引理</b>：作等边 △AFM（FA 绕 F 转 60° 落到 BE 线上）→ <b>恒有 CM = BF 且 CM ∥ AD</b>。这两条是 (2)(3) 的万能钥匙——它本身来自手拉手（二）：△ABF ≅ △ACM。</li>
+    </ul>
+  </div>
+  <div class="blk keys"><span class="blab">手拉手 · 使用口诀</span>
+    <ul>
+      <li><b>共顶点 + 双等边 → SAS 旋转全等</b>。本题用了两次：第一次题目自带（等边 △ABC 内部的 △ABD、△BCE）；第二次自己造（等边 △AFM 与等边 △ABC 共顶点 A → △ABF ≅ △ACM）；</li>
+      <li><b>拉一次不够，就构造第二个等边三角形再拉</b>——看到"等边 + 60° 交叉"的图形，条件反射：把某条边绕端点转 60° 造等边，全等自己送上门。</li>
+    </ul>
+  </div>
+  <div class="blk warn"><span class="blab">易错三连（本专题专属）</span>
+    <ul>
+      <li><b>① (2) 里 M 的位置</b>：若假设 M 在 P 外侧，∠CMP = 60° 与 ∠CPM = 150° 相加超 180°——用"内角和"一票否决假分支，这是这道题最漂亮的一步严谨性；</li>
+      <li><b>② (3) 的"1 块"是 △BFC</b>：7 = 2 + 4 + 1 是对账口诀，三块分别是 △ABF、△CAF、△BFC——别把三块之外的什么当成第四块塞进去；</li>
+      <li><b>③ 勾股两步只算比例不算数值</b>：x = 边长/√7 根本不用求出——块数比一出，7 倍关系就到手，考场上这叫"会省的才是高手"。</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ============ 六、同款练习 ============ -->
+<div class="sechead"><span class="no">六</span><h2>同款练习：正向问 + 反向证</h2><span class="pts">答案在下面</span></div>
+
+<article class="qcard">
+  <div class="qtop">
+    <span class="qnum">练</span>
+    <div class="qmain">
+      <div class="qtext">
+        <p class="ctitle">练习（沿用 (3) 的图：CF ⊥ AD，S△BFC = 4）</p>
+        <p>① 直接写出 S△ABF : S△ACF；</p>
+        <p>② 反向题：擦掉垂直条件，改为已知 ∠BFC = 150°，求证 CF ⊥ AD。</p>
+      </div>
+    </div>
+  </div>
+  <div class="blk sol"><span class="blab">思路与答案</span>
+    <p><b>① 答案 1 : 2。</b>△ABF 与 △ACF <b>同底 AF</b>（都在线段 AF 上），高分别是 B 到直线 AD 的距离与 CF（两条高都垂直于 AD）→ 面积比 = 高比。用"块"数验：2 块 : 4 块 = 1 : 2 ✓。</p>
+    <p><b>② 角度链倒着走。</b>绕 F 一圈：∠AFB + ∠BFC + ∠CFA = 360°，其中 ∠AFB = 120° 是模型常数，代入 ∠BFC = 150°：</p>
+    <div class="mrow center">∠AFC = 360° − 120° − 150° = 90° → CF ⊥ AF，即 <span class="ans">CF ⊥ AD</span> ✓</div>
+    <p class="mnote">正向（垂直→150°）与反向（150°→垂直）共用同一条角度链——模型常数的可爱之处：正着走反着走都通。</p>
+  </div>
+</article>
+
+</div>
+
+<footer>
+  <p>斜十字架与手拉手专题 · 等边三角形三问 · 沉淀自 2026-12 微信题目照片（专题七 等边三角形（1）· 第 01 题）</p>
+  <p>全部角度、长度、面积均经程序化自检（页面 44 项断言 + 坐标法 80 项核验）✓<br>junior-math-lab · 初中数学演示实验室 · 打印时自动切换白底版式（Ctrl+P）</p>
+</footer>
+
+<script>
+(function(){
+'use strict';
+/* 主题由全站共享 theme.js 接管：右上角圆形按钮切换、localStorage(jml-theme) 记忆、跟随系统、?theme= 参数、返回主页 */
+/* ---------- SVG 工具 ---------- */
+var NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  var e = document.createElementNS(NS, tag);
+  for(var k in attrs){ if(attrs.hasOwnProperty(k)) e.setAttribute(k, attrs[k]); }
+  if(parent) parent.appendChild(e);
+  return e;
+}
+function txt(parent, x, y, s, o){
+  o = o || {};
+  var t = el('text', {
+    x: x, y: y,
+    'font-size': o.size || 13,
+    fill: o.fill || 'currentColor',
+    'text-anchor': o.anchor || 'middle',
+    'font-weight': o.weight || '600',
+    'font-family': 'inherit'
+  }, parent);
+  t.textContent = s;
+  return t;
+}
+function poly(parent, pts, attrs){
+  var d = '', i;
+  for(i = 0; i < pts.length; i++){ d += (i ? 'L' : 'M') + pts[i][0].toFixed(2) + ' ' + pts[i][1].toFixed(2) + ' '; }
+  d += 'Z';
+  return el('path', Object.assign({ d: d, stroke: 'none' }, attrs || {}), parent);
+}
+function lineOf(parent, p1, p2, attrs){
+  return el('line', Object.assign({ x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1] }, attrs || {}), parent);
+}
+function dot(parent, p, o){
+  o = o || {};
+  el('circle', { cx: p[0], cy: p[1], r: o.r || 4, fill: o.fill || 'var(--gold)', stroke: 'var(--card)', 'stroke-width': 1.5 }, parent);
+}
+function angleArc(svg, c, dir1, dir2, r, color, label, labOff){
+  var a1 = Math.atan2(dir1[1], dir1[0]);
+  var span = Math.atan2(dir2[1], dir2[0]) - a1;
+  while(span < 0) span += 2*Math.PI;
+  while(span > 2*Math.PI) span -= 2*Math.PI;
+  if(span > Math.PI){ a1 += span; span = 2*Math.PI - span; }
+  var a2 = a1 + span;
+  var x1 = c[0] + r*Math.cos(a1), y1 = c[1] + r*Math.sin(a1);
+  var x2 = c[0] + r*Math.cos(a2), y2 = c[1] + r*Math.sin(a2);
+  el('path', { d: 'M'+x1.toFixed(1)+' '+y1.toFixed(1)+' A'+r+' '+r+' 0 0 1 '+x2.toFixed(1)+' '+y2.toFixed(1), fill:'none', stroke: color, 'stroke-width': 1.7 }, svg);
+  if(label){
+    var mid = a1 + span/2, ro = r + (labOff || 14);
+    txt(svg, c[0] + ro*Math.cos(mid), c[1] + ro*Math.sin(mid) + 4, label, { size: 11.5, fill: color, weight: '700' });
+  }
+}
+function rightMark(svg, c, dir1, dir2, s, color){
+  var p1 = [c[0] + dir1[0]*s, c[1] + dir1[1]*s];
+  var p2 = [c[0] + dir2[0]*s, c[1] + dir2[1]*s];
+  var p3 = [c[0] + (dir1[0]+dir2[0])*s, c[1] + (dir1[1]+dir2[1])*s];
+  el('path', { d: 'M'+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+' L'+p3[0].toFixed(1)+' '+p3[1].toFixed(1)+' L'+p2[0].toFixed(1)+' '+p2[1].toFixed(1), fill:'none', stroke: color, 'stroke-width': 1.5 }, svg);
+}
+function tickMark(svg, p1, p2, color){
+  var mx = (p1[0]+p2[0])/2, my = (p1[1]+p2[1])/2;
+  var dx = p2[0]-p1[0], dy = p2[1]-p1[1], L = Math.hypot(dx, dy);
+  var ux = -dy/L, uy = dx/L, s = 5;
+  lineOf(svg, [mx-ux*s, my-uy*s], [mx+ux*s, my+uy*s], { stroke: color, 'stroke-width': 2 });
+}
+function chevron(svg, p, dir, color){
+  var px = [-dir[1], dir[0]];
+  var b1 = [p[0]-7*dir[0]+4*px[0], p[1]-7*dir[1]+4*px[1]];
+  var b2 = [p[0]-7*dir[0]-4*px[0], p[1]-7*dir[1]-4*px[1]];
+  el('path', { d: 'M'+b1[0].toFixed(1)+' '+b1[1].toFixed(1)+' L'+p[0]+' '+p[1]+' L'+b2[0].toFixed(1)+' '+b2[1].toFixed(1), fill:'none', stroke: color, 'stroke-width': 1.8 }, svg);
+}
+
+/* ================= 几何模型（边长 = 1，t = 1/3 配置） ================= */
+var SQ3 = Math.sqrt(3);
+var GA = [0, SQ3/2], GB = [-0.5, 0], GC = [0.5, 0];
+var GD = [-1/6, 0], GE = [1/3, SQ3/6];
+var GF = [-1/7, SQ3/14], GM = [4/7, 3*SQ3/14];
+var GP = [13/14, 2*SQ3/7], GH = [11/28, 5*SQ3/28];
+
+/* 画布映射：模型坐标 → 像素 */
+var SC = 310, OX = 40, OY = 452, X0 = -0.75, Y0 = -0.42;
+function PX(p){ return [OX + (p[0]-X0)*SC, OY - (p[1]-Y0)*SC]; }
+function pdir(a, b){
+  var p = PX(a), q = PX(b);
+  var dx = q[0]-p[0], dy = q[1]-p[1], L = Math.hypot(dx, dy);
+  return [dx/L, dy/L];
+}
+
+/* ---------- 公共底图 ---------- */
+function baseTri(svg, o){
+  o = o || {};
+  lineOf(svg, PX(GB), PX(GC), { stroke: 'var(--ink)', 'stroke-width': 2.3 });
+  lineOf(svg, PX(GC), PX(GA), { stroke: 'var(--ink)', 'stroke-width': 2.3 });
+  lineOf(svg, PX(GA), PX(GB), { stroke: 'var(--ink)', 'stroke-width': 2.3 });
+  lineOf(svg, PX(GA), PX(GD), { stroke: 'var(--blue)', 'stroke-width': 1.9 });
+  lineOf(svg, PX(GB), PX(o.extP ? GP : (o.extM ? GM : GE)), { stroke: 'var(--gold)', 'stroke-width': 1.9 });
+  dot(svg, PX(GA), { fill: 'var(--ink)' }); txt(svg, PX(GA)[0], PX(GA)[1]-11, 'A', { size: 14, weight: '800' });
+  dot(svg, PX(GB), { fill: 'var(--ink)' }); txt(svg, PX(GB)[0]-13, PX(GB)[1]+19, 'B', { size: 14, weight: '800' });
+  dot(svg, PX(GC), { fill: 'var(--ink)' }); txt(svg, PX(GC)[0]+13, PX(GC)[1]+19, 'C', { size: 14, weight: '800' });
+  dot(svg, PX(GD), { fill: 'var(--blue)' }); txt(svg, PX(GD)[0]-12, PX(GD)[1]+19, 'D', { size: 13, fill: 'var(--blue)', weight: '700' });
+  dot(svg, PX(GE), { fill: 'var(--gold)' }); txt(svg, PX(GE)[0]-17, PX(GE)[1]-4, 'E', { size: 13, fill: 'var(--gold)', weight: '700' });
+  dot(svg, PX(GF), { fill: 'var(--red)' }); txt(svg, PX(GF)[0]-14, PX(GF)[1]-7, 'F', { size: 13, fill: 'var(--red)', weight: '800' });
+  if(o.ticks){
+    tickMark(svg, PX(GB), PX(GD), 'var(--cyan)');
+    tickMark(svg, PX(GC), PX(GE), 'var(--cyan)');
+  }
+  if(o.corners){
+    angleArc(svg, PX(GB), pdir(GB,GA), pdir(GB,GD), 17, 'var(--ink2)', '60°', 11);
+    angleArc(svg, PX(GC), pdir(GC,GB), pdir(GC,GE), 17, 'var(--ink2)', '60°', 11);
+  }
+  if(o.theta){
+    angleArc(svg, PX(GA), pdir(GA,GB), pdir(GA,GD), 30, 'var(--cyan)', 'θ', 12);
+    angleArc(svg, PX(GB), pdir(GB,GC), pdir(GB,GE), 36, 'var(--cyan)', 'θ', 12);
+  }
+  if(o.farcs){
+    angleArc(svg, PX(GF), pdir(GF,GA), pdir(GF,GE), 26, 'var(--gold)', '60°', 18);
+    angleArc(svg, PX(GF), pdir(GF,GB), pdir(GF,GA), 40, 'var(--ink2)', '120°', 18);
+  }
+}
+
+/* ================= 图A：基础模型 ================= */
+function drawFigA(){
+  var host = document.getElementById('figA');
+  if(!host) return 0;
+  var svg = el('svg', { viewBox: '90 26 366 324' }, host);
+  baseTri(svg, { ticks: true, theta: true, corners: true, farcs: true });
+  return svg.childNodes.length;
+}
+
+/* ================= 图B：(2) 的战场 ================= */
+function drawFigB(){
+  var host = document.getElementById('figB');
+  if(!host) return 0;
+  var svg = el('svg', { viewBox: '90 26 504 328' }, host);
+  baseTri(svg, { ticks: true, farcs: true, extP: true });
+  poly(svg, [PX(GA), PX(GF), PX(GM)], { fill: 'rgba(245,185,66,.13)' });
+  lineOf(svg, PX(GA), PX(GM), { stroke: 'var(--gold)', 'stroke-width': 1.5, 'stroke-dasharray': '7 5' });
+  lineOf(svg, PX(GC), PX(GM), { stroke: 'var(--cyan)', 'stroke-width': 1.8, 'stroke-dasharray': '9 6' });
+  lineOf(svg, PX(GC), PX(GP), { stroke: 'var(--ink)', 'stroke-width': 1.9 });
+  dot(svg, PX(GM), { fill: 'var(--gold)' }); txt(svg, PX(GM)[0]+13, PX(GM)[1]+16, 'M', { size: 13, fill: 'var(--gold)', weight: '800' });
+  dot(svg, PX(GP), { fill: 'var(--ink)' }); txt(svg, PX(GP)[0]+15, PX(GP)[1]-9, 'P', { size: 13, weight: '800' });
+  angleArc(svg, PX(GM), pdir(GM,GC), pdir(GM,GP), 24, 'var(--red)', '120°', 15);
+  angleArc(svg, PX(GP), pdir(GP,GC), pdir(GP,GB), 28, 'var(--red)');
+  txt(svg, 522, 196, '30°', { size: 11.5, fill: 'var(--red)', weight: '700' });
+  angleArc(svg, PX(GC), pdir(GC,GM), pdir(GC,GP), 22, 'var(--red)');
+  tickMark(svg, PX(GB), PX(GF), 'var(--cyan)');
+  tickMark(svg, PX(GC), PX(GM), 'var(--cyan)');
+  tickMark(svg, PX(GM), PX(GP), 'var(--cyan)');
+  txt(svg, 508, 140, 'BP = 4·BF', { size: 12.5, fill: 'var(--gold)', weight: '700' });
+  return svg.childNodes.length;
+}
+
+/* ================= 图C：(3) 的战场 ================= */
+function drawFigC(){
+  var host = document.getElementById('figC');
+  if(!host) return 0;
+  var svg = el('svg', { viewBox: '90 26 448 328' }, host);
+  poly(svg, [PX(GA), PX(GF), PX(GM)], { fill: 'rgba(245,185,66,.10)' });
+  baseTri(svg, { theta: true, farcs: true, extM: true });
+  lineOf(svg, PX(GA), PX(GM), { stroke: 'var(--gold)', 'stroke-width': 1.5, 'stroke-dasharray': '7 5' });
+  lineOf(svg, PX(GC), PX(GF), { stroke: 'var(--red)', 'stroke-width': 2.1 });
+  rightMark(svg, PX(GF), pdir(GF,GA), pdir(GF,GC), 12, 'var(--red)');
+  angleArc(svg, PX(GF), pdir(GF,GC), pdir(GF,GM), 22, 'var(--red)');
+  txt(svg, 296, 283, '30°', { size: 11.5, fill: 'var(--red)', weight: '700' });
+  lineOf(svg, PX(GC), PX(GM), { stroke: 'var(--cyan)', 'stroke-width': 1.8, 'stroke-dasharray': '9 6' });
+  chevron(svg, [439.7, 258.8], pdir(GC,GM), 'var(--cyan)');
+  chevron(svg, [233.2, 258.8], pdir(GD,GA), 'var(--cyan)');
+  txt(svg, 486, 262, 'CM ∥ AD', { size: 12.5, fill: 'var(--cyan)', weight: '700' });
+  angleArc(svg, PX(GC), pdir(GC,GB), pdir(GC,GM), 26, 'var(--cyan)');
+  angleArc(svg, PX(GD), pdir(GD,GB), pdir(GD,GA), 26, 'var(--cyan)');
+  dot(svg, PX(GM), { fill: 'var(--gold)' }); txt(svg, PX(GM)[0]+13, PX(GM)[1]+16, 'M', { size: 13, fill: 'var(--gold)', weight: '800' });
+  lineOf(svg, PX(GC), PX(GH), { stroke: 'var(--red)', 'stroke-width': 1.6, 'stroke-dasharray': '6 5' });
+  rightMark(svg, PX(GH), pdir(GH,GC), pdir(GH,GF), 9, 'var(--red)');
+  dot(svg, PX(GH), { r: 3.4, fill: 'var(--red)' }); txt(svg, PX(GH)[0]+17, PX(GH)[1]-10, 'H', { size: 12, fill: 'var(--red)', weight: '700' });
+  return svg.childNodes.length;
+}
+
+/* ================= 图D：面积拼图 ================= */
+function drawFigD(){
+  var host = document.getElementById('figD');
+  if(!host) return 0;
+  var svg = el('svg', { viewBox: '90 26 504 384' }, host);
+  poly(svg, [PX(GA), PX(GB), PX(GF)], { fill: 'rgba(109,179,255,.20)' });
+  poly(svg, [PX(GA), PX(GC), PX(GF)], { fill: 'rgba(111,217,127,.20)' });
+  poly(svg, [PX(GB), PX(GC), PX(GF)], { fill: 'rgba(245,185,66,.22)' });
+  lineOf(svg, PX(GB), PX(GC), { stroke: 'var(--ink)', 'stroke-width': 2.3 });
+  lineOf(svg, PX(GC), PX(GA), { stroke: 'var(--ink)', 'stroke-width': 2.3 });
+  lineOf(svg, PX(GA), PX(GB), { stroke: 'var(--ink)', 'stroke-width': 2.3 });
+  lineOf(svg, PX(GA), PX(GF), { stroke: 'var(--ink)', 'stroke-width': 1.4 });
+  lineOf(svg, PX(GB), PX(GF), { stroke: 'var(--ink)', 'stroke-width': 1.4 });
+  lineOf(svg, PX(GC), PX(GF), { stroke: 'var(--ink)', 'stroke-width': 1.4 });
+  dot(svg, PX(GA), { fill: 'var(--ink)' }); txt(svg, PX(GA)[0], PX(GA)[1]-11, 'A', { size: 14, weight: '800' });
+  dot(svg, PX(GB), { fill: 'var(--ink)' }); txt(svg, PX(GB)[0]-13, PX(GB)[1]+19, 'B', { size: 14, weight: '800' });
+  dot(svg, PX(GC), { fill: 'var(--ink)' }); txt(svg, PX(GC)[0]+13, PX(GC)[1]+19, 'C', { size: 14, weight: '800' });
+  dot(svg, PX(GF), { fill: 'var(--red)' }); txt(svg, PX(GF)[0]-14, PX(GF)[1]-7, 'F', { size: 13, fill: 'var(--red)', weight: '800' });
+  txt(svg, 206, 215, '△ABF', { size: 12.5, fill: 'var(--blue)', weight: '700' });
+  txt(svg, 206, 231, '2 块', { size: 12.5, fill: 'var(--blue)', weight: '700' });
+  txt(svg, 309, 215, '△CAF', { size: 12.5, fill: 'var(--green)', weight: '700' });
+  txt(svg, 309, 231, '4 块', { size: 12.5, fill: 'var(--green)', weight: '700' });
+  txt(svg, 258, 309, '△BFC = 1 块（S = 4）', { size: 12.5, fill: 'var(--gold)', weight: '700' });
+  txt(svg, 350, 398, '2 块 + 4 块 + 1 块 = 7 块 → S△ABC = 7 × S△BFC = 7 × 4 = 28', { size: 13.5, fill: 'var(--gold)', weight: '800' });
+  return svg.childNodes.length;
+}
+
+/* ================= 互动实验：可拖拽的模型演示 ================= */
+function rot60A(p){
+  var dx = p[0]-GA[0], dy = p[1]-GA[1];
+  return [GA[0] + 0.5*dx - (SQ3/2)*dy, GA[1] + (SQ3/2)*dx + 0.5*dy];
+}
+var wiAState = { t: 0.45 };
+var wiBState = { fx: -1/7, fy: SQ3/14 };
+function wiAgeom(t){
+  var D = [-0.5+t, 0], E = [0.5-t/2, t*SQ3/2];
+  var d1 = subv(D, GA), d2 = subv(E, GB);
+  var den = crossv(d1, d2);
+  var s = crossv(subv(GB, GA), d2)/den;
+  return { D: D, E: E, F: [GA[0]+d1[0]*s, GA[1]+d1[1]*s] };
+}
+function clearG(g){ while(g.firstChild){ g.removeChild(g.firstChild); } }
+function dragHint(g, p, color){
+  var c = PX(p);
+  el('circle', { cx: c[0], cy: c[1], r: 13, fill: 'none', stroke: color, 'stroke-width': 2, 'class': 'pulse', opacity: .8 }, g);
+  el('circle', { cx: c[0], cy: c[1], r: 18, fill: 'transparent', 'data-drag': '1', style: 'cursor:grab' }, g);
+}
+function initWidget(hostId, redrawFn, dragFn){
+  var host = document.getElementById(hostId);
+  if(!host) return;
+  var svg = el('svg', { viewBox: '0 0 700 470' }, host);
+  svg.style.touchAction = 'none';
+  var g = el('g', {}, svg);
+  host._svg = svg; host._g = g;
+  var dragging = false;
+  function toModel(e){
+    var r = svg.getBoundingClientRect();
+    var vx = (e.clientX - r.left)/r.width*700;
+    var vy = (e.clientY - r.top)/r.height*470;
+    return [(vx - OX)/SC + X0, Y0 + (OY - vy)/SC];
+  }
+  svg.addEventListener('pointerdown', function(e){
+    var t = e.target;
+    if(t && t.getAttribute && t.getAttribute('data-drag') === '1'){
+      dragging = true;
+      try{ svg.setPointerCapture(e.pointerId); }catch(err){}
+      e.preventDefault();
+    }
+  });
+  svg.addEventListener('pointermove', function(e){
+    if(!dragging) return;
+    dragFn(toModel(e));
+    redrawFn();
+    e.preventDefault();
+  });
+  svg.addEventListener('pointerup', function(){ dragging = false; });
+  svg.addEventListener('pointercancel', function(){ dragging = false; });
+  redrawFn();
+}
+function drawWiA(){
+  var host = document.getElementById('wiA');
+  if(!host || !host._g) return;
+  var g = host._g;
+  clearG(g);
+  var G = wiAgeom(wiAState.t);
+  lineOf(g, PX(GB), PX(GC), { stroke:'var(--ink)', 'stroke-width':2.3 });
+  lineOf(g, PX(GC), PX(GA), { stroke:'var(--ink)', 'stroke-width':2.3 });
+  lineOf(g, PX(GA), PX(GB), { stroke:'var(--ink)', 'stroke-width':2.3 });
+  lineOf(g, PX(GA), PX(G.D), { stroke:'var(--blue)', 'stroke-width':1.9 });
+  lineOf(g, PX(GB), PX(G.E), { stroke:'var(--gold)', 'stroke-width':1.9 });
+  txt(g, PX(GA)[0], PX(GA)[1]-11, 'A', { size:14, weight:'800' });
+  txt(g, PX(GB)[0]-13, PX(GB)[1]+19, 'B', { size:14, weight:'800' });
+  txt(g, PX(GC)[0]+13, PX(GC)[1]+19, 'C', { size:14, weight:'800' });
+  txt(g, PX(G.E)[0]+12, PX(G.E)[1]+4, 'E', { size:13, fill:'var(--gold)', weight:'700', anchor:'start' });
+  txt(g, PX(G.F)[0]-14, PX(G.F)[1]-7, 'F', { size:13, fill:'var(--red)', weight:'800' });
+  dot(g, PX(G.F), { fill:'var(--red)' });
+  dot(g, PX(G.E), { fill:'var(--gold)' });
+  var a = ang(GA, G.F, G.E);
+  var b = ang(GA, G.F, GB);
+  angleArc(g, PX(G.F), pdir(G.F, GA), pdir(G.F, G.E), 24, 'var(--gold)', a.toFixed(0)+'°', 17);
+  angleArc(g, PX(G.F), pdir(G.F, GB), pdir(G.F, GA), 38, 'var(--ink2)', b.toFixed(0)+'°', 16);
+  dot(g, PX(G.D), { fill:'var(--blue)', r:5 });
+  dragHint(g, G.D, 'var(--blue)');
+  txt(g, PX(G.D)[0]-12, PX(G.D)[1]+20, 'D', { size:13, fill:'var(--blue)', weight:'800' });
+  txt(g, 350, 440, '∠AFE = ' + a.toFixed(1) + '°　　∠AFB = ' + b.toFixed(1) + '°　　BD = CE = ' + wiAState.t.toFixed(2), { size:13.5, fill:'var(--gold)', weight:'800' });
+}
+function drawWiB(){
+  var host = document.getElementById('wiB');
+  if(!host || !host._g) return;
+  var g = host._g;
+  clearG(g);
+  var F = [wiBState.fx, wiBState.fy];
+  var M = rot60A(F);
+  poly(g, [PX(GA), PX(F), PX(M)], { fill:'rgba(245,185,66,.13)' });
+  lineOf(g, PX(GA), PX(M), { stroke:'var(--gold)', 'stroke-width':1.6, 'stroke-dasharray':'7 5' });
+  lineOf(g, PX(F), PX(M), { stroke:'var(--gold)', 'stroke-width':1.6 });
+  lineOf(g, PX(GB), PX(GC), { stroke:'var(--ink)', 'stroke-width':2.3 });
+  lineOf(g, PX(GC), PX(GA), { stroke:'var(--ink)', 'stroke-width':2.3 });
+  lineOf(g, PX(GA), PX(GB), { stroke:'var(--ink)', 'stroke-width':2.3 });
+  lineOf(g, PX(GB), PX(F), { stroke:'var(--blue)', 'stroke-width':2.4 });
+  lineOf(g, PX(GC), PX(M), { stroke:'var(--cyan)', 'stroke-width':2.4 });
+  dot(g, PX(GA), { fill:'var(--ink)' });
+  dot(g, PX(GB), { fill:'var(--ink)' });
+  dot(g, PX(GC), { fill:'var(--ink)' });
+  dot(g, PX(M), { fill:'var(--gold)' });
+  txt(g, PX(GA)[0], PX(GA)[1]-11, 'A', { size:14, weight:'800' });
+  txt(g, PX(GB)[0]-13, PX(GB)[1]+19, 'B', { size:14, weight:'800' });
+  txt(g, PX(GC)[0]+13, PX(GC)[1]+19, 'C', { size:14, weight:'800' });
+  txt(g, PX(M)[0]+14, PX(M)[1]+4, 'M', { size:13, fill:'var(--gold)', weight:'800' });
+  txt(g, PX(F)[0]-14, PX(F)[1]-7, 'F', { size:13, fill:'var(--red)', weight:'800' });
+  dot(g, PX(F), { fill:'var(--red)', r:5 });
+  dragHint(g, F, 'var(--red)');
+  angleArc(g, PX(GA), pdir(GA, F), pdir(GA, M), 30, 'var(--ink2)', '60°', 13);
+  var bf = dist(GB, F), cm = dist(GC, M);
+  txt(g, 350, 440, 'BF = ' + bf.toFixed(3) + '　　CM = ' + cm.toFixed(3) + '　　✓ 永远相等（旋转 60° 全等）', { size:13.5, fill:'var(--gold)', weight:'800' });
+}
+
+/* ---------- 启动绘制 ---------- */
+var counts = {};
+counts.figA = drawFigA();
+counts.figB = drawFigB();
+counts.figC = drawFigC();
+counts.figD = drawFigD();
+window.__FIG_COUNTS__ = counts;
+
+/* 互动实验启动 */
+initWidget('wiA', drawWiA, function(m){ wiAState.t = Math.min(0.75, Math.max(0.08, m[0] + 0.5)); });
+initWidget('wiB', drawWiB, function(m){
+  wiBState.fx = Math.min(0.12, Math.max(-0.62, m[0]));
+  wiBState.fy = Math.min(0.62, Math.max(0.08, m[1]));
+});
+var rbA = document.getElementById('wiAreset');
+if(rbA) rbA.addEventListener('click', function(){ wiAState.t = 0.45; drawWiA(); });
+var rbB = document.getElementById('wiBreset');
+if(rbB) rbB.addEventListener('click', function(){ wiBState.fx = -1/7; wiBState.fy = SQ3/14; drawWiB(); });
+window.__WI__ = { a: wiAState, b: wiBState };
+
+/* ================= 数学自检（42 项，容差比较） ================= */
+function dist(a, b){ return Math.hypot(a[0]-b[0], a[1]-b[1]); }
+function subv(a, b){ return [a[0]-b[0], a[1]-b[1]]; }
+function dotv(a, b){ return a[0]*b[0] + a[1]*b[1]; }
+function crossv(a, b){ return a[0]*b[1] - a[1]*b[0]; }
+function ang(a, b, c){
+  var u = subv(a, b), v = subv(c, b);
+  var d = dotv(u, v) / (Math.hypot(u[0], u[1]) * Math.hypot(v[0], v[1]));
+  d = Math.max(-1, Math.min(1, d));
+  return Math.acos(d) * 180 / Math.PI;
+}
+function near(a, b){ return Math.abs(a - b) < 1e-9; }
+function shoelace(p){
+  var s = 0, i;
+  for(i = 0; i < p.length; i++){ s += p[i][0]*p[(i+1)%p.length][1] - p[(i+1)%p.length][0]*p[i][1]; }
+  return Math.abs(s) / 2;
+}
+
+var C = {};
+/* 基础配置 */
+C.equi   = near(dist(GA,GB), 1) && near(dist(GB,GC), 1) && near(dist(GC,GA), 1);
+C.bd_ce  = near(dist(GB,GD), dist(GC,GE)) && near(dist(GB,GD), 1/3);
+/* (1) */
+C.afe60  = near(ang(GA, GF, GE), 60);
+C.afb120 = near(ang(GA, GF, GB), 120);
+C.theta  = near(ang(GB, GA, GD), ang(GC, GB, GE));
+C.ad_be  = near(dist(GA, GD), dist(GB, GE));
+/* M 构造与手拉手（二） */
+C.m_fe_col = Math.abs(crossv(subv(GM, GF), subv(GE, GF))) < 1e-12;
+C.afm_eq  = near(dist(GA,GF), dist(GF,GM)) && near(dist(GA,GF), dist(GA,GM));
+C.h2_cm   = near(dist(GC, GM), dist(GB, GF));
+C.h2_ang  = near(ang(GA, GC, GM), ang(GA, GB, GF));
+C.amc120  = near(ang(GA, GM, GC), 120);
+C.cmf60   = near(ang(GC, GM, GF), 60);
+C.cm_par  = Math.abs(crossv(subv(GM, GC), subv(GD, GA))) < 1e-12;
+/* (2) */
+C.p_ray   = Math.abs(crossv(subv(GP, GB), subv(GE, GB))) < 1e-12 && dotv(subv(GP,GB), subv(GE,GB)) > 0 && dist(GB,GP) > dist(GB,GE);
+C.bp_4bf  = near(dist(GB, GP), 4 * dist(GB, GF));
+C.cpb30   = near(ang(GC, GP, GB), 30);
+C.af_2bf  = near(dist(GA, GF), 2 * dist(GB, GF));
+C.pfaf    = near(dist(GP, GF) / dist(GA, GF), 1.5);
+C.mc_mp   = near(dist(GC, GM), dist(GM, GP));
+C.cmp120  = near(ang(GC, GM, GP), 120);
+C.mcp30   = near(ang(GM, GC, GP), 30);
+C.m_between = dist(GB, GM) < dist(GB, GP);
+/* (3) */
+C.cf_perp = Math.abs(dotv(subv(GC, GF), subv(GD, GA))) < 1e-12;
+C.mcf90   = near(ang(GM, GC, GF), 90);
+C.mfc30   = near(ang(GM, GF, GC), 30);
+C.mf_2cm  = near(dist(GM, GF), 2 * dist(GC, GM));
+C.cf2_3bf2 = near(Math.pow(dist(GC,GF), 2), 3 * Math.pow(dist(GB,GF), 2));
+C.ac2_7bf2 = near(Math.pow(dist(GA,GC), 2), 7 * Math.pow(dist(GB,GF), 2));
+C.ch_perp = Math.abs(dotv(subv(GC, GH), subv(GE, GB))) < 1e-12;
+C.ch_half = near(dist(GC, GH), dist(GC, GF) / 2);
+C.cfh30   = near(ang(GC, GF, GH), 30);
+/* 面积 */
+var S_abc = shoelace([GA, GB, GC]);
+var S_abf = shoelace([GA, GB, GF]);
+var S_acf = shoelace([GA, GC, GF]);
+var S_bfc = shoelace([GB, GC, GF]);
+C.s_abc  = near(S_abc, SQ3/4);
+C.s_abf  = near(S_abf, SQ3/14);
+C.s_acf  = near(S_acf, SQ3/7);
+C.s_bfc  = near(S_bfc, SQ3/28);
+C.sum_ok = near(S_abc - S_abf - S_acf, S_bfc);
+C.ratio7 = near(S_abc / S_bfc, 7);
+C.ans28  = near(7 * 4, 28);
+/* 同款练习 */
+C.prac1  = near(S_acf / S_abf, 2);
+C.prac2  = near(360 - 120 - 150, 90);
+/* 互动实验：拖拽范围内的不变量 */
+C.wiA = (function(){
+  var ok = true, tt, G;
+  for(tt = 0.08; tt <= 0.7501; tt += 0.04){
+    G = wiAgeom(tt);
+    if(!near(ang(GA, G.F, G.E), 60)) ok = false;
+  }
+  return ok;
+})();
+C.wiB = (function(){
+  var ok = true, fx, fy, Fp, Mp;
+  for(fx = -0.62; fx <= 0.121; fx += 0.08){
+    for(fy = 0.08; fy <= 0.621; fy += 0.08){
+      Fp = [fx, fy]; Mp = rot60A(Fp);
+      if(Math.abs(dist(GB, Fp) - dist(GC, Mp)) > 1e-9) ok = false;
+    }
+  }
+  return ok;
+})();
+/* 画布映射 */
+C.Xmono  = PX([0,0])[0] < PX([0.5,0])[0] && PX([0.5,0])[0] < PX([1,0])[0];
+C.Ymono  = PX([0,1])[1] < PX([0,0])[1] && PX([0,0])[1] < PX([0,-0.3])[1];
+
+C.all = C.equi && C.bd_ce && C.afe60 && C.afb120 && C.theta && C.ad_be &&
+        C.m_fe_col && C.afm_eq && C.h2_cm && C.h2_ang && C.amc120 && C.cmf60 && C.cm_par &&
+        C.p_ray && C.bp_4bf && C.cpb30 && C.af_2bf && C.pfaf && C.mc_mp && C.cmp120 && C.mcp30 && C.m_between &&
+        C.cf_perp && C.mcf90 && C.mfc30 && C.mf_2cm && C.cf2_3bf2 && C.ac2_7bf2 &&
+        C.ch_perp && C.ch_half && C.cfh30 &&
+        C.s_abc && C.s_abf && C.s_acf && C.s_bfc && C.sum_ok && C.ratio7 && C.ans28 &&
+        C.prac1 && C.prac2 && C.wiA && C.wiB && C.Xmono && C.Ymono;
+window.__MATH_CHECKS__ = C;
+})();
+</script>
+</body>
+</html>

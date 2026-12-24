@@ -4,165 +4,41 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="初中数学可视化演示实验室：抛物线平移、反比例函数、压轴题图解、期中真题详解、立体几何计数与可打印练习页">
-<title>初中数学演示实验室</title>
-<style>
-:root{--ink:#212529;--bg:#f4f6f8;--card:#fff;--line:#e7ebef;--blue:#1c5fa8;--teal:#0a8f70;--accent:#334e68}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);
- font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
-.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
-/* ---------- Hero ---------- */
-.hero{text-align:center;padding:52px 12px 34px}
-.hero .badge{display:inline-block;background:#e7f5ff;color:var(--blue);border-radius:999px;
- padding:3px 14px;font-size:12.5px;letter-spacing:1px;margin-bottom:14px}
-.hero h1{font-size:30px;margin:0 0 10px;letter-spacing:2px}
-.hero p{color:#52606d;font-size:15px;max-width:520px;margin:0 auto}
-.hero .formula{margin-top:16px;font-family:"Cambria Math","Times New Roman",serif;
- font-size:15px;color:#8296a9;letter-spacing:3px}
-/* ---------- 分组 ---------- */
-section{margin-top:30px}
-.sec-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.sec-h .no{font-size:12px;background:var(--accent);color:#fff;border-radius:6px;padding:2px 9px;letter-spacing:1px}
-.sec-h h2{font-size:18.5px;margin:0}
-.sec-h .line{flex:1;height:1px;background:var(--line)}
-/* ---------- 卡片 ---------- */
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:680px){.grid{grid-template-columns:1fr}}
-a.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;
- padding:20px 20px 18px;text-decoration:none;color:var(--ink);
- box-shadow:0 1px 3px rgba(16,24,40,.05);transition:transform .15s,box-shadow .15s,border-color .15s}
-a.tile:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(16,24,40,.10);border-color:#c9d4dd}
-.tile .icon{font-size:26px;line-height:1}
-.tile h3{font-size:17px;margin:10px 0 6px}
-.tile p{font-size:13.5px;color:#52606d;margin:0 0 12px}
-.tile .tags{display:flex;flex-wrap:wrap;gap:6px}
-.tile .tag{font-size:11.5px;border-radius:999px;padding:2px 10px;background:#f0f4f7;color:#52606d}
-.tile .tag.new{background:#e6fcf5;color:#087f5b}
-.tile .tag.print{background:#fff4e6;color:#d9480f}
-.tile .tag.hot{background:#fff0f6;color:#c2255c}
-.tile .arrow{margin-top:12px;font-size:13px;color:var(--blue);font-weight:600}
-a.tile:hover .arrow{text-decoration:underline}
-/* ---------- 页脚 ---------- */
-footer{margin-top:48px;text-align:center;color:#8296a9;font-size:12.5px;line-height:2}
-footer .sep{margin:0 8px}
-</style>
+<meta name="description" content="上海初中各科目学习页面集合：数学可视化实验室、历史配套练习册等。纯原生 HTML/CSS/JS，零外部依赖。">
+<title>初中各科学习实验室 · 门户</title>
+<link rel="stylesheet" href="framework.css">
 <script>(function(){try{var q=(location.search||'').match(/[?&]theme=(dark|light)/);var t=q?q[1]:(localStorage.getItem('jml-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();</script>
-<script src="theme.js" defer></script>
+<script src="../theme.js" defer></script>
 </head>
 <body>
 <div class="wrap">
-
- <div class="hero">
-  <span class="badge">数 学 · 可 视 化</span>
-  <h1>初中数学演示实验室</h1>
-  <p>把课本里"看不见、动不起来"的数学，变成能拖、能玩、能打印的网页。每个页面零依赖，双击即用。</p>
-   <div class="formula">y = a(x−h)²+k　·　y = k/x　·　|x|　·　△MNO　·　V−E+F=2</div>
- </div>
-
- <section>
-  <div class="sec-h"><span class="no">01</span><h2>函数图像实验室</h2><div class="line"></div></div>
+<div class="hero">
+<span class="badge">初 中 · 各 科 学 习</span>
+<h1>初中各科学习实验室</h1>
+<p>把课本里"看不见、动不起来"的内容，变成能拖、能玩、能打印的网页。每个页面零依赖，双击即用。</p>
+</div>
+<section>
+  <div class="sec-h"><span class="no">01</span><h2>科目</h2><div class="line"></div></div>
   <div class="grid">
-   <a class="tile" href="parabola-translation.html">
-    <div class="icon">📈</div>
-    <h3>抛物线平移演示器</h3>
-    <p>拖动 a、h、k 三个滑块，实时看抛物线怎么平移、顶点和对称轴怎么动，公式同步变色显示。</p>
-    <div class="tags"><span class="tag hot">滑块交互</span><span class="tag">平移动画</span><span class="tag">6 个示例</span><span class="tag">左加右减口诀</span></div>
-    <div class="arrow">进入演示 →</div>
-   </a>
-   <a class="tile" href="inverse-function.html">
-    <div class="icon">🧮</div>
-    <h3>反比例函数与图像</h3>
-    <p>从"积不变"讲起，描点法画 y=6/x，对比 k 正负两族双曲线；拖动 k 滑块和曲线上的点，亲手验证 x·y=k。</p>
-    <div class="tags"><span class="tag hot">k 滑块</span><span class="tag">拖点验证</span><span class="tag">描点法</span><span class="tag">易错点清单</span></div>
-    <div class="arrow">进入学习 →</div>
-   </a>
-  </div>
- </section>
-
- <section>
-  <div class="sec-h"><span class="no">02</span><h2>压轴题图解</h2><div class="line"></div></div>
-  <div class="grid">
-   <a class="tile" href="problem-26-3.html">
+   <a class="tile" href="math/">
     <div class="icon">📐</div>
-    <h3>二次函数压轴题 · 第 26 题（3）</h3>
-    <p>等腰直角三角形 △MNO 的 4 种情况全图解：M 在对称轴上、N 在抛物线上，四色区分，点表格可切换查看。</p>
-    <div class="tags"><span class="tag hot">四象限 4 解</span><span class="tag">横竖互换</span><span class="tag">精确坐标</span></div>
-    <div class="arrow">查看图解 →</div>
+    <h3>数学实验室</h3>
+    <p>函数图像演示、压轴题图解、期中真题详解、立体几何与平面几何专题——9 个可拖拽、可打印的页面。</p>
+    <div class="tags"><span class="tag hot">9 个专题页</span><span class="tag">可拖拽实验</span><span class="tag print">Ctrl+P 打印</span></div>
+    <div class="arrow">进入数学科 →</div>
+   </a>
+   <a class="tile" href="history/">
+    <div class="icon">📜</div>
+    <h3>历史练习册</h3>
+    <p>《中国历史第一册（五四学制·人教版）》2026 年配套《练习部分》全 59 页：题目图片 + 折叠答案，目录导航、打印白底。</p>
+    <div class="tags"><span class="tag new">2026 新版</span><span class="tag">59 页全册</span><span class="tag">五四学制</span><span class="tag print">Ctrl+P 打印</span></div>
+    <div class="arrow">进入历史科 →</div>
    </a>
   </div>
  </section>
-
- <section>
-  <div class="sec-h"><span class="no">03</span><h2>练习与打印</h2><div class="line"></div></div>
-  <div class="grid">
-   <a class="tile" href="absolute-value-a4.html">
-    <div class="icon">🖨️</div>
-     <h3>绝对值练习（第 3、4 题）A4 版</h3>
-     <p>共 3 页：第 1 页题目＋草稿区；第 2、3 页参考答案与逐步解析（几何意义、零点分段、数轴示意图、选项陷阱拆解），Ctrl+P 一并打印。</p>
-     <div class="tags"><span class="tag print">Ctrl+P 打印</span><span class="tag">A4 版式</span><span class="tag new">含答案解析</span></div>
-    <div class="arrow">打开练习 →</div>
-   </a>
-  </div>
-  </section>
-
- <section>
-  <div class="sec-h"><span class="no">04</span><h2>期中真题解析</h2><div class="line"></div></div>
-  <div class="grid">
-   <a class="tile" href="midterm-yangpu-2025.html">
-    <div class="icon">📝</div>
-     <h3>25学年七上期中卷（杨浦）· 全卷逐题详解</h3>
-     <p>28 题全覆盖：答案速查表＋破题钥匙／分步解析／易错提醒／验算四模块；第 27 题拼图三幅 SVG 图解、第 18 题贾宪三角斜线图，已与老师参考答案逐题核对。</p>
-     <div class="tags"><span class="tag new">2025.11 新卷</span><span class="tag">28 题全解</span><span class="tag">杨浦新教材</span><span class="tag print">Ctrl+P 打印</span></div>
-     <div class="arrow">查看解析 →</div>
-    </a>
-    <a class="tile" href="midterm-2026.html">
-     <div class="icon">🧾</div>
-      <h3>2026学年七上期中质量调研卷 · 26 题全解析</h3>
-      <p>本学期最新期中卷（手写参考答案逐题核对✓）：填空17题幂=1三分支、18题双正方形面积与x无关、24题阴影分解、26题类比探究压轴（答案3636）；第25(2)题印刷笔误b→c侦探专题；四幅SVG图解。</p>
-      <div class="tags"><span class="tag new">2026.11 新卷</span><span class="tag">26 题全解</span><span class="tag">参考答案核对</span><span class="tag print">Ctrl+P 打印</span></div>
-     <div class="arrow">查看解析 →</div>
-    </a>
-    <a class="tile" href="midterm-yangpu-2024.html">
-     <div class="icon">🗒️</div>
-      <h3>期中综合卷3（2024 杨浦）· 30 题全解析</h3>
-      <p>填空/选择/简答/解答/材料五板块全覆盖：答案速查表＋破题钥匙/分步解析/易错提醒/验算；第 27 题"卷面印错"数学侦探专题（降次代换）、第 7 题立方差反例陷阱、压轴题答案 2024 彩蛋，拼图与几何双 SVG 图解。</p>
-      <div class="tags"><span class="tag new">2026.11 新增</span><span class="tag">30 题全解</span><span class="tag">瑕疵侦探专题</span><span class="tag print">Ctrl+P 打印</span></div>
-     <div class="arrow">查看解析 →</div>
-    </a>
-   </div>
-  </section>
-
-  <section>
-   <div class="sec-h"><span class="no">05</span><h2>立体几何 · 计数与公式</h2><div class="line"></div></div>
-   <div class="grid">
-    <a class="tile" href="dodecahedron.html">
-     <div class="icon">🧊</div>
-     <h3>正十二面体 · 顶点棱面速算与欧拉公式</h3>
-     <p>三步数出 V、E、F：先乘后除（12×5÷2=30、÷3=20）；可拖拽立体图看「每条棱被数 2 次、每个顶点被数 3 次」，五种正多面体对照、足球 C₆₀ 实例、欧拉公式直观证明与自测题。</p>
-     <div class="tags"><span class="tag hot">可拖拽 3D</span><span class="tag">欧拉公式</span><span class="tag">五种正多面体</span><span class="tag print">Ctrl+P 打印</span></div>
-     <div class="arrow">进入专题 →</div>
-    </a>
-   </div>
-  </section>
-
-  <section>
-   <div class="sec-h"><span class="no">06</span><h2>平面几何 · 模型专题</h2><div class="line"></div></div>
-   <div class="grid">
-    <a class="tile" href="equilateral-cross-hand.html">
-     <div class="icon">🔺</div>
-     <h3>斜十字架与手拉手 · 等边三角形三问</h3>
-     <p>一道压轴大题讲透两个模型：60° 模型常数（外角消 θ）、万能辅助线等边 △AFM（二次手拉手全等：CM=BF 且 CM∥AD）、30-60-90 收出 AF=2BF；面积拼图 7:2:4:1 一眼看懂 S△ABC = 7×S△BFC。配两个可拖拽实验，亲手验证"怎么拖都不变"。</p>
-     <div class="tags"><span class="tag hot">可拖拽实验</span><span class="tag">手拉手全等</span><span class="tag">面积拼图</span><span class="tag print">Ctrl+P 打印</span></div>
-     <div class="arrow">进入专题 →</div>
-    </a>
-   </div>
-  </section>
-
-  <footer>
-  初中数学演示实验室 · 面向七年级<br>
-  纯原生 HTML/CSS/JS<span class="sep">·</span>零外部依赖<span class="sep">·</span>离线可用
- </footer>
+<footer>
+上海初中各科学习实验室 · 门户<br>纯原生 HTML/CSS/JS<span class="sep">·</span>零外部依赖<span class="sep">ﾷ</span>离线可用
+</footer>
 </div>
 </body>
 </html>
