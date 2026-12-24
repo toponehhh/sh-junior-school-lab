@@ -62,14 +62,15 @@ svg text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}
   <button class="jml-theme" aria-label="切换亮色/暗色主题">☾</button>
 </div>
 <div class="jml-shell">
-  <aside class="jml-sidebar" id="jmlSidebar"><nav class="jml-nav"><ul class="jml-list"><li><a href="/math/parabola-translation.html">抛物线平移演示器</a></li><li><a href="/math/inverse-function.html" class="current">反比例函数与图像</a></li><li><a href="/math/problem-26-3.html">二次函数压轴题 26(3)</a></li><li><a href="/math/absolute-value-a4.html">绝对值练习 A4</a></li><li><a href="/math/midterm-yangpu-2025.html">期中卷 2025 杨浦</a></li><li><a href="/math/midterm-2026.html">期中卷 2026 调研</a></li><li><a href="/math/midterm-yangpu-2024.html">期中卷 2024 杨浦</a></li><li><a href="/math/dodecahedron.html">正十二面体与欧拉公式</a></li><li><a href="/math/equilateral-cross-hand.html">斜十字架与手拉手</a></li></ul></nav></aside>
+  <aside class="jml-sidebar" id="jmlSidebar"><nav class="jml-nav"><p class="jml-toc-title">本页导航</p>
+<ul class="jml-list"><li><a href="#sec-1">一什么是反比例函数</a></li><li><a href="#sec-2">二描点法画 y = 6/x</a></li><li><a href="#sec-3">三k &gt; 0：图像在一、三象限</a></li><li><a href="#sec-4">四k &lt; 0：图像在二、四象限</a></li><li><a href="#sec-5">五五大性质（背下来）</a></li><li><a href="#sec-6">六动手试：拖动 k，再拖曲线上的点</a></li><li><a href="#sec-7">七易错点提醒</a></li></ul></nav></aside>
   <div class="jml-content">
 <div class="wrap">
  <h1>反比例函数与图像</h1>
  <p class="sub">y = k/x（k ≠ 0）—— 从"积不变"出发，用描点法认识双曲线。</p>
 
  <!-- 一、定义 -->
- <h2><span class="n">一</span>什么是反比例函数</h2>
+ <h2 id="sec-1"><span class="n">一</span>什么是反比例函数</h2>
  <div class="card">
   <div class="formula">y = <span style="color:var(--green);font-weight:600">k</span>/x&nbsp;&nbsp;（k ≠ 0）&nbsp;&nbsp;⇔&nbsp;&nbsp;x · y = <span style="color:var(--green);font-weight:600">k</span></div>
   <p class="p">两个变量 <b>x</b> 和 <b>y</b>，只要它们的<b class="hl">乘积恒等于一个不为 0 的常数 k</b>，y 就叫做 x 的反比例函数。记住这句话：<b class="hl">积不变，就是反比例</b>。</p>
@@ -85,7 +86,7 @@ svg text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}
  </div>
 
  <!-- 二、描点法 -->
- <h2><span class="n">二</span>描点法画 y = 6/x</h2>
+ <h2 id="sec-2"><span class="n">二</span>描点法画 y = 6/x</h2>
  <div class="card">
   <p class="p">先列表取点（正负各取几个，x 越大 y 越小）：当 x = 6 时 y = 1，x = 1 时 y = 6……</p>
   <table>
@@ -97,7 +98,7 @@ svg text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}
  </div>
 
  <!-- 三、k>0 家族 -->
- <h2><span class="n">三</span>k &gt; 0：图像在一、三象限</h2>
+ <h2 id="sec-3"><span class="n">三</span>k &gt; 0：图像在一、三象限</h2>
  <div class="card">
   <div id="gPos"></div>
   <div class="legend">
@@ -109,7 +110,7 @@ svg text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}
  </div>
 
  <!-- 四、k<0 家族 -->
- <h2><span class="n">四</span>k &lt; 0：图像在二、四象限</h2>
+ <h2 id="sec-4"><span class="n">四</span>k &lt; 0：图像在二、四象限</h2>
  <div class="card">
   <div id="gNeg"></div>
   <div class="legend">
@@ -121,7 +122,7 @@ svg text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}
  </div>
 
  <!-- 五、性质总结 -->
- <h2><span class="n">五</span>五大性质（背下来）</h2>
+ <h2 id="sec-5"><span class="n">五</span>五大性质（背下来）</h2>
  <div class="card">
   <table style="width:100%">
    <tr><th>k 的符号</th><th>图像位置</th><th>在每个象限内的增减性</th></tr>
@@ -137,7 +138,7 @@ svg text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}
  </div>
 
  <!-- 六、交互探索 -->
- <h2><span class="n">六</span>动手试：拖动 k，再拖曲线上的点</h2>
+ <h2 id="sec-6"><span class="n">六</span>动手试：拖动 k，再拖曲线上的点</h2>
  <div class="card">
   <div class="ictl">
    <span>k =</span><span class="kval" id="kv">6</span>
@@ -150,7 +151,7 @@ svg text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}
  </div>
 
  <!-- 七、易错点 -->
- <h2><span class="n">七</span>易错点提醒</h2>
+ <h2 id="sec-7"><span class="n">七</span>易错点提醒</h2>
  <div class="card warn">
   <b>⚠ 考试最容易在这里丢分：</b>
   <ul>
